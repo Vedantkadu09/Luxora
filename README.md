@@ -1,0 +1,40 @@
+# LUXORA — AI-Powered Real Estate Marketplace & Property Management Platform
+
+LUXORA is a full-stack PropTech web application built with **Plain HTML, Custom CSS, Vanilla JavaScript**, **Node.js + Express.js**, and **Supabase** (Authentication, PostgreSQL, and Storage).
+
+## Technology Stack
+
+- **Frontend:** HTML5, Custom CSS3, Vanilla JavaScript
+- **Backend:** Node.js, Express.js
+- **Database & Auth:** Supabase (PostgreSQL + RLS + Supabase Auth + Supabase Storage)
+- **AI Integration:** Server-side AI API (configured via `.env`)
+
+## Project Structure
+
+See [docs/architecture.md](docs/architecture.md) for the complete system design and [docs/database-schema.sql](docs/database-schema.sql) for the PostgreSQL schema and RLS policies.
+
+## Local Setup
+
+1. Install dependencies:
+   ```bash
+   npm install
+   ```
+2. Create your environment file from `.env.example`:
+   ```bash
+   cp .env.example .env
+   ```
+3. Fill in your Supabase credentials in `.env` (never commit `.env` to GitHub).
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
+5. Verify the server is running:
+   - App: `http://localhost:3000`
+   - Health check: `http://localhost:3000/api/health`
+
+## Development Milestones
+
+- **Milestone 0:** Repository inspection & GitHub remote connection (Completed)
+- **Milestone 1:** Architecture finalization, folder structure, Express skeleton & DB schema plan (Current)
+- **Milestone 2:** LUXORA branding, custom CSS design system, navigation & homepage
+- **Milestone 3–13:** Supabase Auth login screen, onboarding/RBAC, Buyer/Seller/Admin modules, media storage, enquiries/notifications, AI features, testing, Docker & CI/CD.
