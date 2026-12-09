@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="/css/pages.css" />
 </head>
 <body>
-  <div id="site-root">
+  <div id="site-root" class="site-root site-root--locked">
     <header id="site-header"></header>
 
     <main>
@@ -230,7 +230,97 @@
     <footer id="site-footer"></footer>
   </div>
 
+  <!-- Centered Login Card over Translucent Blurred Website Background -->
+  <div id="auth-overlay" class="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-card-title">
+    <section class="auth-card">
+      <div class="auth-card-header">
+        <div class="auth-card-brand">
+          <img
+            src="/assets/images/luxora-logo-symbol.svg"
+            alt="LUXORA Emblem"
+            class="brand-logo-img"
+            width="36"
+            height="36"
+          />
+          <span class="brand-wordmark">LUXORA</span>
+        </div>
+        <h2 id="auth-card-title" class="auth-card-title">Welcome to LUXORA</h2>
+        <p id="auth-card-subtitle" class="auth-card-subtitle">
+          Sign in to access curated residences and PropTech AI tools.
+        </p>
+      </div>
+
+      <div id="auth-mode-tabs" class="auth-mode-tabs" role="tablist">
+        <button type="button" class="auth-mode-tab is-active" data-auth-mode="signin">
+          Sign In
+        </button>
+        <button type="button" class="auth-mode-tab" data-auth-mode="signup">
+          Create Account
+        </button>
+      </div>
+
+      <div id="auth-alert" class="auth-alert" hidden></div>
+
+      <form id="auth-form" class="auth-form" novalidate>
+        <div class="form-field">
+          <label for="auth-email" class="form-label">Email Address</label>
+          <input
+            id="auth-email"
+            type="email"
+            class="form-control"
+            required
+            placeholder="name@example.com"
+            autocomplete="email"
+          />
+        </div>
+
+        <div id="auth-password-group" class="form-field">
+          <label for="auth-password" class="form-label">Password</label>
+          <div class="password-input-wrap">
+            <input
+              id="auth-password"
+              type="password"
+              class="form-control"
+              required
+              minlength="6"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+            />
+            <button
+              type="button"
+              id="auth-password-toggle"
+              class="password-toggle-btn"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+          </div>
+        </div>
+
+        <div id="auth-meta-row" class="auth-meta-row">
+          <span style="color: var(--color-text-muted);">Secured by Supabase Auth</span>
+          <button type="button" id="auth-forgot-btn" class="auth-link-btn">
+            Forgot password?
+          </button>
+        </div>
+
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary auth-submit-btn">
+          Sign In
+        </button>
+
+        <button type="button" id="auth-back-btn" class="auth-link-btn" hidden>
+          &larr; Back to Sign In
+        </button>
+      </form>
+    </section>
+  </div>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/js/core/supabaseClient.js"></script>
+  <script src="/js/core/apiClient.js"></script>
   <script src="/js/core/ui.js"></script>
+  <script src="/js/core/authGuard.js"></script>
+  <script src="/js/pages/loginOverlay.js"></script>
   <script src="/js/pages/home.js"></script>
 </body>
 </html>

@@ -140,10 +140,16 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  document.addEventListener('DOMContentLoaded', async () => {
     window.LuxoraUI.renderNavbar('home');
     window.LuxoraUI.renderFooter();
     renderFeaturedProperties();
     setupHeroSearch();
+
+    if (window.LuxoraLoginOverlay) {
+      await window.LuxoraLoginOverlay.initOverlay();
+    } else if (window.LuxoraAuth) {
+      await window.LuxoraAuth.init('home');
+    }
   });
 })();

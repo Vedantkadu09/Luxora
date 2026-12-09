@@ -75,11 +75,16 @@
 
   <footer id="site-footer"></footer>
 
+  <script src="/vendor/supabase.js"></script>
+  <script src="/js/core/supabaseClient.js"></script>
+  <script src="/js/core/apiClient.js"></script>
   <script src="/js/core/ui.js"></script>
+  <script src="/js/core/authGuard.js"></script>
   <script>
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       window.LuxoraUI.renderNavbar('about');
       window.LuxoraUI.renderFooter();
+      await window.LuxoraAuth.init('about');
     });
   </script>
 </body>

@@ -24,7 +24,37 @@
     `;
   }
 
-  function renderNavbar(activeKey = 'home') {
+  function buildAuthActionsHtml(authState) {
+    if (authState && authState.user) {
+      const displayLabel =
+        (authState.profile && authState.profile.full_name) ||
+        authState.user.email ||
+        'Account';
+      const roleLabel =
+        authState.profile && authState.profile.role
+          ? authState.profile.role.toUpperCase()
+          : 'SIGNED IN';
+
+      return `
+        <span class="navbar-user-pill" title="${authState.user.email || ''}">
+          <span class="navbar-user-role">${roleLabel}</span>
+          <span class="navbar-user-name">${displayLabel}</span>
+        </span>
+        <button type="button" class="btn btn-outline-light btn-sm" data-auth-trigger="logout">
+          Sign Out
+        </button>
+      `;
+    }
+
+    return `
+      <button type="button" class="btn btn-outline-light btn-sm" data-auth-trigger="login">
+        Sign In
+      </button>
+      <a href="/explore" class="btn btn-gold btn-sm">Browse Listings</a>
+    `;
+  }
+
+  function renderNavbar(activeKey = 'home', authState = null) {
     const header = document.getElementById('site-header');
     if (!header) return;
 
@@ -37,6 +67,8 @@
       </li>`
     ).join('');
 
+    const actionsHtml = buildAuthActionsHtml(authState);
+
     header.className = 'site-header';
     header.innerHTML = `
       <div class="container navbar-inner">
@@ -45,10 +77,7 @@
           <ul class="navbar-links">${linksHtml}</ul>
         </nav>
         <div class="navbar-actions">
-          <button type="button" class="btn btn-outline-light btn-sm" data-auth-trigger="login">
-            Sign In
-          </button>
-          <a href="/explore" class="btn btn-gold btn-sm">Browse Listings</a>
+          ${actionsHtml}
         </div>
         <button
           type="button"
@@ -63,10 +92,7 @@
       <div class="mobile-drawer" id="mobile-drawer">
         <ul class="mobile-drawer-links">${linksHtml}</ul>
         <div class="mobile-drawer-actions">
-          <button type="button" class="btn btn-outline-light btn-sm" data-auth-trigger="login">
-            Sign In
-          </button>
-          <a href="/explore" class="btn btn-gold btn-sm">Browse Listings</a>
+          ${actionsHtml}
         </div>
       </div>
     `;
@@ -82,7 +108,20 @@
 
     header.querySelectorAll('[data-auth-trigger="login"]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        showToast('Supabase Login Screen will be connected in Milestone 3.');
+        if (typeof window.LuxoraLoginOverlay?.open === 'function') {
+          window.LuxoraLoginOverlay.open();
+        } else {
+          window.location.href = '/?auth=login';
+        }
+      });
+    });
+
+    header.querySelectorAll('[data-auth-trigger="logout"]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        if (window.LuxoraSupabase) {
+          await window.LuxoraSupabase.signOut();
+          showToast('You have been signed out.');
+        }
       });
     });
   }
