@@ -17,6 +17,20 @@ app.use('/api', apiNotFoundHandler);
 const publicDir = path.resolve(__dirname, '..', 'public');
 app.use(express.static(publicDir));
 
+// Clean page routes mapping to static HTML files
+const pageRoutes = {
+  '/': 'index.html',
+  '/explore': 'explore.html',
+  '/about': 'about.html',
+  '/contact': 'contact.html',
+};
+
+Object.entries(pageRoutes).forEach(([routePath, fileName]) => {
+  app.get(routePath, (_req, res) => {
+    res.sendFile(path.join(publicDir, fileName));
+  });
+});
+
 // Centralized error handler
 app.use(errorHandler);
 

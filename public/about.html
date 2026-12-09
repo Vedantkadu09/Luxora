@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About Us — LUXORA PropTech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">About LUXORA</span>
+        <h1 class="page-banner-title">Refined Real Estate Meets Applied AI</h1>
+        <p class="page-banner-subtitle">
+          LUXORA connects property buyers and owners through verified listings, transparent specifications,
+          and intelligent decision tools.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col-grid">
+        <div class="surface-card">
+          <span class="eyebrow">Our Vision</span>
+          <h2 class="section-title" style="margin-bottom: 14px;">Clarity Over Clutter</h2>
+          <p style="color: var(--color-text-secondary); margin-bottom: 16px;">
+            Traditional property portals overwhelm users with duplicate listings and opaque pricing.
+            LUXORA is designed with a calm, editorial layout and role-tailored workflows for Buyers,
+            Sellers, and Platform Administrators.
+          </p>
+          <p style="color: var(--color-text-secondary);">
+            Powered by Supabase authentication, PostgreSQL security policies, and server-side AI workflows,
+            every interaction prioritizes trust, privacy, and genuine utility.
+          </p>
+        </div>
+
+        <div class="surface-card">
+          <span class="eyebrow">Platform Capabilities</span>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-info-label">For Buyers</div>
+              <div class="contact-info-value">
+                Precision filters, favourites, side-by-side comparison, and direct seller enquiries.
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-label">For Sellers</div>
+              <div class="contact-info-value">
+                Multi-image property galleries, listing lifecycle tracking, and enquiry management.
+              </div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-label">PropTech AI</div>
+              <div class="contact-info-value">
+                Natural-language search, description drafting, and transparent price insights.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/core/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.LuxoraUI.renderNavbar('about');
+      window.LuxoraUI.renderFooter();
+    });
+  </script>
+</body>
+</html>

@@ -3,50 +3,234 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUXORA — Architecture &amp; Setup Ready</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background-color: #0e1624;
-      color: #f8f6f2;
-      display: flex;
-      min-height: 100vh;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .card {
-      max-width: 560px;
-      background: #162235;
-      border: 1px solid rgba(198, 164, 102, 0.35);
-      border-radius: 12px;
-      padding: 32px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
-    }
-    h1 {
-      margin: 0 0 8px;
-      letter-spacing: 0.12em;
-      color: #c6a466;
-      font-size: 1.75rem;
-    }
-    p {
-      color: #d6dbe4;
-      line-height: 1.6;
-    }
-    code {
-      background: rgba(255, 255, 255, 0.08);
-      padding: 2px 6px;
-      border-radius: 4px;
-      color: #f3e5c3;
-    }
-  </style>
+  <title>LUXORA — Intelligent Luxury Real Estate Marketplace</title>
+  <meta
+    name="description"
+    content="LUXORA is an AI-powered PropTech real estate marketplace for curated residential, commercial, and land properties."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
 </head>
 <body>
-  <main class="card">
-    <h1>LUXORA</h1>
-    <p>Milestone 1 skeleton is running cleanly.</p>
-    <p>Check API health at <code>GET /api/health</code>. Full LUXORA branding, design system, and homepage will be built in Milestone 2.</p>
-  </main>
+  <div id="site-root">
+    <header id="site-header"></header>
+
+    <main>
+      <!-- Hero & Property Search -->
+      <section class="hero">
+        <img
+          src="/assets/images/hero-residence.jpg"
+          alt="Luxury contemporary twilight villa with infinity pool"
+          class="hero-bg"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+
+        <div class="container hero-content">
+          <span class="eyebrow">PropTech AI Real Estate</span>
+          <h1 class="hero-title">
+            Exceptional Spaces, <span>Intelligently</span> Discovered.
+          </h1>
+          <p class="hero-subtitle">
+            Explore curated residences, executive commercial towers, and prime land parcels.
+            Built for transparent owner connections and AI-guided property decisions.
+          </p>
+
+          <div class="hero-search-card">
+            <div class="search-tabs" role="tablist" aria-label="Listing Type">
+              <button
+                type="button"
+                class="search-tab is-active"
+                data-search-type="sale"
+              >
+                Buy Property
+              </button>
+              <button
+                type="button"
+                class="search-tab"
+                data-search-type="rent"
+              >
+                Rent Monthly
+              </button>
+            </div>
+
+            <form id="hero-search-form" class="hero-search-grid">
+              <input type="hidden" id="search-listing-type" name="type" value="sale" />
+
+              <div class="form-field">
+                <label for="search-city" class="form-label">City or Locality</label>
+                <input
+                  id="search-city"
+                  name="city"
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g. Pune, Mumbai, Bengaluru"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="search-category" class="form-label">Category</label>
+                <select id="search-category" name="category" class="form-control">
+                  <option value="">All Categories</option>
+                  <option value="residential">Residential</option>
+                  <option value="commercial">Commercial</option>
+                  <option value="plot_land">Plot / Land</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="search-budget" class="form-label">Max Budget</label>
+                <select id="search-budget" name="maxBudget" class="form-control">
+                  <option value="">Any Budget</option>
+                  <option value="5000000">Up to ₹50 Lakh</option>
+                  <option value="15000000">Up to ₹1.5 Cr</option>
+                  <option value="35000000">Up to ₹3.5 Cr</option>
+                  <option value="75000000">Up to ₹7.5 Cr</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-gold">Search Properties</button>
+            </form>
+          </div>
+
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-value">3 Categories</div>
+              <div class="hero-stat-label">Residential, Commercial &amp; Land</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">Direct</div>
+              <div class="hero-stat-label">Owner &amp; Seller Enquiries</div>
+            </div>
+            <div>
+              <div class="hero-stat-value">PropTech AI</div>
+              <div class="hero-stat-label">Natural Search &amp; Insights</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Property Categories -->
+      <section class="section">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Explore by Asset Class</span>
+              <h2 class="section-title">Property Categories</h2>
+              <p class="section-subtitle">
+                From sky penthouses and family residences to Grade-A commercial floors and gated plots.
+              </p>
+            </div>
+            <a href="/explore" class="btn btn-outline">View All Listings</a>
+          </div>
+
+          <div class="categories-grid">
+            <a href="/explore?category=residential" class="category-card">
+              <img src="/assets/images/property-residential.jpg" alt="Luxury residential interior" loading="lazy" />
+              <div class="category-card-content">
+                <h3 class="category-card-title">Residential</h3>
+                <p class="category-card-meta">Apartments, Penthouses &amp; Villas</p>
+              </div>
+            </a>
+
+            <a href="/explore?category=commercial" class="category-card">
+              <img src="/assets/images/property-commercial.jpg" alt="Modern commercial office tower" loading="lazy" />
+              <div class="category-card-content">
+                <h3 class="category-card-title">Commercial</h3>
+                <p class="category-card-meta">Executive Offices &amp; Retail Plazas</p>
+              </div>
+            </a>
+
+            <a href="/explore?category=plot_land" class="category-card">
+              <img src="/assets/images/property-plot.jpg" alt="Prime gated estate land plot" loading="lazy" />
+              <div class="category-card-content">
+                <h3 class="category-card-title">Plots &amp; Land</h3>
+                <p class="category-card-meta">Gated Estates &amp; Development Parcels</p>
+              </div>
+            </a>
+
+            <a href="/explore?type=rent" class="category-card">
+              <img src="/assets/images/hero-residence.jpg" alt="Luxury residence available for rent" loading="lazy" />
+              <div class="category-card-content">
+                <h3 class="category-card-title">Signature Rentals</h3>
+                <p class="category-card-meta">Furnished &amp; Semi-Furnished Homes</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Featured Properties Showcase -->
+      <section class="section section--sand">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Curated Portfolio</span>
+              <h2 class="section-title">Featured Properties</h2>
+              <p class="section-subtitle">
+                Preview listings showcasing LUXORA's transparent pricing, area metrics, and property specifications.
+              </p>
+            </div>
+            <a href="/explore" class="btn btn-primary">Explore Marketplace</a>
+          </div>
+
+          <div id="featured-properties-grid" class="properties-grid"></div>
+        </div>
+      </section>
+
+      <!-- PropTech AI Architecture Pillars -->
+      <section class="section section--dark">
+        <div class="container">
+          <div class="section-header">
+            <div>
+              <span class="eyebrow">Intelligent Marketplace</span>
+              <h2 class="section-title">Built for Modern Buyers &amp; Sellers</h2>
+              <p class="section-subtitle">
+                Every workflow on LUXORA combines clean visual clarity with role-protected access and AI assistance.
+              </p>
+            </div>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card">
+              <div class="pillar-index">01</div>
+              <h3 class="pillar-title">Natural-Language Search</h3>
+              <p class="pillar-desc">
+                Search naturally by city, BHK, budget, or lifestyle criteria instead of wrestling with rigid forms.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-index">02</div>
+              <h3 class="pillar-title">Dedicated Seller Control</h3>
+              <p class="pillar-desc">
+                Property owners manage listings, multi-photo galleries, enquiry statuses, and AI-assisted descriptions from one workspace.
+              </p>
+            </article>
+
+            <article class="pillar-card">
+              <div class="pillar-index">03</div>
+              <h3 class="pillar-title">Side-by-Side Comparison</h3>
+              <p class="pillar-desc">
+                Shortlist favourites, inspect price-per-sq.ft insights, and compare specifications clearly before enquiring.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+  </div>
+
+  <script src="/js/core/ui.js"></script>
+  <script src="/js/pages/home.js"></script>
 </body>
 </html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Properties — LUXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Marketplace Directory</span>
+        <h1 class="page-banner-title">Explore Properties</h1>
+        <p class="page-banner-subtitle" id="explore-filter-summary">
+          Full live database filtering, BHK, budget, and AI smart search will be wired in Milestones 5 &amp; 8.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="surface-card" style="max-width: 720px;">
+          <h2 class="section-title" style="margin-bottom: 12px;">Marketplace Ready for Milestone 5</h2>
+          <p style="color: var(--color-text-secondary); margin-bottom: 20px;">
+            Your search parameters have been captured cleanly. Live Supabase property queries and multi-criteria
+            filters (sale/rent, category, city, locality, budget, area, BHK) will power this page in Milestone 5.
+          </p>
+          <a href="/" class="btn btn-primary">Return to Homepage</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/core/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.LuxoraUI.renderNavbar('explore');
+      window.LuxoraUI.renderFooter();
+
+      const params = new URLSearchParams(window.location.search);
+      const active = Array.from(params.entries()).map(([k, v]) => `${k}: ${v}`);
+      if (active.length > 0) {
+        const el = document.getElementById('explore-filter-summary');
+        if (el) {
+          el.textContent = `Selected filters — ${active.join(' | ')}`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

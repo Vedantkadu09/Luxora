@@ -1,0 +1,326 @@
+/* ==========================================================================
+   LUXORA Page Layouts — Homepage, About, Contact & Shared Page Headers
+   ========================================================================== */
+
+/* Hero Section */
+.hero {
+  position: relative;
+  min-height: 620px;
+  display: flex;
+  align-items: center;
+  background-color: var(--color-navy-950);
+  color: var(--color-text-on-dark);
+  overflow: hidden;
+  padding: 72px 0 84px;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.42;
+}
+
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(11, 18, 30, 0.92) 0%,
+    rgba(11, 18, 30, 0.72) 55%,
+    rgba(11, 18, 30, 0.48) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 920px;
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 5.2vw, 4.2rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--color-white);
+  margin-bottom: 18px;
+}
+
+.hero-title span {
+  color: var(--color-gold-400);
+  font-style: italic;
+}
+
+.hero-subtitle {
+  max-width: 620px;
+  font-size: 1.06rem;
+  color: var(--color-text-on-dark-muted);
+  margin-bottom: 34px;
+}
+
+/* Search Panel */
+.hero-search-card {
+  background-color: rgba(255, 255, 255, 0.98);
+  color: var(--color-text-primary);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-lg);
+  border: 1px solid rgba(197, 160, 89, 0.25);
+}
+
+.search-tabs {
+  display: inline-flex;
+  gap: 8px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 10px;
+}
+
+.search-tab {
+  padding: 6px 14px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.search-tab.is-active {
+  background-color: var(--color-navy-900);
+  color: var(--color-white);
+}
+
+.hero-search-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.hero-stats {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 36px;
+}
+
+.hero-stat-value {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: var(--color-gold-400);
+  line-height: 1;
+}
+
+.hero-stat-label {
+  margin-top: 4px;
+  font-size: 0.82rem;
+  color: var(--color-text-on-dark-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Categories Grid */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.category-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+  padding: 22px;
+  background-color: var(--color-navy-900);
+  color: var(--color-white);
+  border: 1px solid var(--color-border);
+  transition: transform var(--transition-base), box-shadow var(--transition-base);
+}
+
+.category-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+}
+
+.category-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.72;
+  transition: transform 450ms var(--ease-luxury);
+}
+
+.category-card:hover img {
+  transform: scale(1.05);
+}
+
+.category-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 18, 30, 0.08) 20%, rgba(11, 18, 30, 0.88) 100%);
+}
+
+.category-card-content {
+  position: relative;
+  z-index: 2;
+}
+
+.category-card-title {
+  font-size: 1.45rem;
+  margin-bottom: 4px;
+}
+
+.category-card-meta {
+  font-size: 0.85rem;
+  color: var(--color-gold-400);
+}
+
+/* Featured Properties Grid */
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* AI Value Pillars */
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.pillar-card {
+  background-color: var(--color-charcoal-850);
+  border: 1px solid var(--color-border-dark);
+  border-radius: var(--radius-md);
+  padding: 28px;
+}
+
+.pillar-index {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  color: var(--color-gold-400);
+  margin-bottom: 12px;
+}
+
+.pillar-title {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  color: var(--color-white);
+}
+
+.pillar-desc {
+  font-size: 0.92rem;
+  color: var(--color-text-on-dark-muted);
+  line-height: 1.65;
+}
+
+/* Page Hero (About / Contact) */
+.page-banner {
+  background-color: var(--color-navy-900);
+  color: var(--color-text-on-dark);
+  padding: 64px 0;
+  border-bottom: 1px solid var(--color-border-dark);
+}
+
+.page-banner-title {
+  font-size: clamp(2.1rem, 4vw, 3.1rem);
+  color: var(--color-white);
+}
+
+.page-banner-subtitle {
+  margin-top: 12px;
+  max-width: 640px;
+  color: var(--color-text-on-dark-muted);
+}
+
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 40px;
+  align-items: start;
+}
+
+.surface-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 32px;
+  box-shadow: var(--shadow-xs);
+}
+
+.contact-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+.contact-info-item {
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.contact-info-item:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.contact-info-label {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-gold-600);
+  font-weight: 700;
+}
+
+.contact-info-value {
+  margin-top: 4px;
+  font-weight: 600;
+  color: var(--color-navy-900);
+}
+
+@media (max-width: 1024px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .properties-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero-search-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-search-grid .btn {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 768px) {
+  .properties-grid,
+  .pillars-grid,
+  .two-col-grid,
+  .categories-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-search-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-search-grid .btn {
+    grid-column: auto;
+  }
+}

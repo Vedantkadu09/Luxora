@@ -1,0 +1,66 @@
+/* ==========================================================================
+   LUXORA Design Tokens — Quiet Luxury PropTech Palette & Typography
+   ========================================================================== */
+
+:root {
+  /* Brand Surfaces */
+  --color-navy-950: #0b121e;
+  --color-navy-900: #101a2b;
+  --color-charcoal-850: #172132;
+  --color-charcoal-750: #233046;
+
+  --color-ivory: #f8f6f1;
+  --color-sand: #efece5;
+  --color-white: #ffffff;
+
+  /* Muted Metallic Gold Accents */
+  --color-gold-500: #c5a059;
+  --color-gold-600: #a6823e;
+  --color-gold-400: #d5b678;
+  --color-gold-100: #f4ecdc;
+
+  /* Text Hierarchy */
+  --color-text-primary: #141b29;
+  --color-text-secondary: #4e596c;
+  --color-text-muted: #7a8598;
+  --color-text-on-dark: #f7f5f0;
+  --color-text-on-dark-muted: #bcc5d4;
+
+  /* Borders & Hairlines */
+  --color-border: #e3ded4;
+  --color-border-strong: #cfc7b8;
+  --color-border-dark: rgba(255, 255, 255, 0.12);
+  --color-border-gold: rgba(197, 160, 89, 0.35);
+
+  /* Semantic Status */
+  --color-success: #256f52;
+  --color-success-bg: #eaf5f0;
+  --color-warning: #9e6b1d;
+  --color-warning-bg: #fbf4e6;
+  --color-danger: #9e3333;
+  --color-danger-bg: #fbeeee;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-xs: 0 1px 3px rgba(16, 26, 43, 0.05);
+  --shadow-sm: 0 6px 18px rgba(16, 26, 43, 0.06);
+  --shadow-md: 0 14px 36px rgba(16, 26, 43, 0.09);
+  --shadow-lg: 0 24px 56px rgba(11, 18, 30, 0.16);
+
+  /* Layout & Transitions */
+  --container-max: 1240px;
+  --navbar-height: 76px;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 180ms var(--ease-luxury);
+  --transition-base: 260ms var(--ease-luxury);
+}

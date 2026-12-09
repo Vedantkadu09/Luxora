@@ -35,6 +35,6 @@ See [docs/architecture.md](docs/architecture.md) for the complete system design 
 ## Development Milestones
 
 - **Milestone 0:** Repository inspection & GitHub remote connection (Completed)
-- **Milestone 1:** Architecture finalization, folder structure, Express skeleton & DB schema plan (Current)
-- **Milestone 2:** LUXORA branding, custom CSS design system, navigation & homepage
+- **Milestone 1:** Architecture finalization, folder structure, Express skeleton & DB schema plan (Completed)
+- **Milestone 2:** LUXORA branding, custom CSS design system, shared navigation/footer, homepage, About & Contact pages (Current)
 - **Milestone 3–13:** Supabase Auth login screen, onboarding/RBAC, Buyer/Seller/Admin modules, media storage, enquiries/notifications, AI features, testing, Docker & CI/CD.

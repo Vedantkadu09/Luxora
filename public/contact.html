@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us — LUXORA PropTech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Concierge &amp; Support</span>
+        <h1 class="page-banner-title">Contact LUXORA</h1>
+        <p class="page-banner-subtitle">
+          Questions about listing your property, buyer accounts, or platform support? Reach out to our team.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col-grid">
+        <div class="surface-card">
+          <h2 class="section-title" style="margin-bottom: 18px;">Send a Message</h2>
+          <form id="contact-form" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="form-field">
+              <label for="contact-name" class="form-label">Full Name</label>
+              <input id="contact-name" type="text" class="form-control" required placeholder="Your full name" />
+            </div>
+            <div class="form-field">
+              <label for="contact-email" class="form-label">Email Address</label>
+              <input id="contact-email" type="email" class="form-control" required placeholder="you@example.com" />
+            </div>
+            <div class="form-field">
+              <label for="contact-subject" class="form-label">Topic</label>
+              <select id="contact-subject" class="form-control">
+                <option value="general">General Enquiry</option>
+                <option value="buyer">Buyer Assistance</option>
+                <option value="seller">Seller Listing Support</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="contact-message" class="form-label">Message</label>
+              <textarea id="contact-message" rows="4" class="form-control" required placeholder="How can we help?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+
+        <div class="surface-card">
+          <span class="eyebrow">Advisory Desk</span>
+          <h2 class="section-title" style="margin-bottom: 8px;">Direct Channels</h2>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-info-label">Marketplace Concierge</div>
+              <div class="contact-info-value">concierge@luxora-proptech.example</div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-label">Hours</div>
+              <div class="contact-info-value">Monday – Saturday, 9:30 AM – 7:00 PM IST</div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-label">Headquarters</div>
+              <div class="contact-info-value">Pune &amp; Bengaluru Advisory Hubs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/js/core/ui.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      window.LuxoraUI.renderNavbar('contact');
+      window.LuxoraUI.renderFooter();
+
+      const form = document.getElementById('contact-form');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          form.reset();
+          window.LuxoraUI.showToast('Thank you — your message has been noted by the LUXORA desk.');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
