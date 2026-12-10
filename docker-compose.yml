@@ -1,0 +1,14 @@
+services:
+  luxora:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: luxora-web
+    ports:
+      - "${PORT:-3000}:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+    restart: unless-stopped
