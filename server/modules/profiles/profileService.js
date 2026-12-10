@@ -49,6 +49,18 @@ function validateProfileFields({ fullName, phone, city }) {
   };
 }
 
+function mapDatabaseError(error) {
+  if (error && (error.code === '42P01' || error.code === 'PGRST205')) {
+    const err = new Error(
+      'Database table "public.profiles" does not exist yet. Run docs/database-schema.sql in your Supabase SQL Editor and refresh the schema cache.'
+    );
+    err.statusCode = 503;
+    err.name = 'DatabaseSchemaError';
+    return err;
+  }
+  return error;
+}
+
 /**
  * Completes initial onboarding for a newly signed-up user.
  * Never allows self-assignment of admin role.
@@ -71,7 +83,7 @@ async function completeOnboarding({ user, existingProfile, payload }) {
   const db = requireSupabase({ admin: true });
   const record = {
     id: user.id,
-    email: user.email,
+    email: user.email || user.user_metadata?.email || '',
     full_name: fullName,
     phone,
     city,
@@ -91,7 +103,7 @@ async function completeOnboarding({ user, existingProfile, payload }) {
     .single();
 
   if (error) {
-    throw error;
+    throw mapDatabaseError(error);
   }
 
   return data;
@@ -133,7 +145,7 @@ async function updateProfile({ user, existingProfile, payload }) {
     .single();
 
   if (error) {
-    throw error;
+    throw mapDatabaseError(error);
   }
 
   return data;
@@ -195,6 +207,7 @@ module.exports = {
   PUBLIC_SELECTABLE_ROLES,
   ALLOWED_AVATAR_TYPES,
   MAX_AVATAR_BYTES,
+  mapDatabaseError,
   validatePublicRole,
   validateProfileFields,
   completeOnboarding,

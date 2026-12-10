@@ -117,4 +117,14 @@ test('Milestone 4 Profile Validation & RBAC tests', async (t) => {
       assert.equal(res.status, 200, `Expected 200 for ${route}`);
     }
   });
+
+  await t.test('mapDatabaseError converts PGRST205 missing table error to 503 guidance', () => {
+    const mapped = profileService.mapDatabaseError({
+      code: 'PGRST205',
+      message: "Could not find the table 'public.profiles' in the schema cache",
+    });
+    assert.equal(mapped.statusCode, 503);
+    assert.equal(mapped.name, 'DatabaseSchemaError');
+    assert.ok(mapped.message.includes('database-schema.sql'));
+  });
 });

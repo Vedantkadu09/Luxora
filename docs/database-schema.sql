@@ -342,3 +342,55 @@ CREATE POLICY "Authenticated users delete own storage files"
     bucket_id IN ('property-images', 'avatars')
     AND (storage.foldername(name))[1] = auth.uid()::text
   );
+
+-- ------------------------------------------------------------
+-- AUTO-CREATE PROFILE ON NEW AUTH USER (Google OAuth / Email)
+-- ------------------------------------------------------------
+CREATE OR REPLACE FUNCTION public.handle_new_auth_user()
+RETURNS TRIGGER AS $$
+BEGIN
+  INSERT INTO public.profiles (id, email, full_name, avatar_url, role, profile_completed, is_active)
+  VALUES (
+    NEW.id,
+    COALESCE(NEW.email, ''),
+    COALESCE(NEW.raw_user_meta_data ->> 'full_name', NEW.raw_user_meta_data ->> 'name', ''),
+    COALESCE(NEW.raw_user_meta_data ->> 'avatar_url', NEW.raw_user_meta_data ->> 'picture', ''),
+    'buyer',
+    FALSE,
+    TRUE
+  )
+  ON CONFLICT (id) DO NOTHING;
+  RETURN NEW;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER;
+
+DROP TRIGGER IF EXISTS on_auth_user_created ON auth.users;
+CREATE TRIGGER on_auth_user_created
+  AFTER INSERT ON auth.users
+  FOR EACH ROW EXECUTE FUNCTION public.handle_new_auth_user();
+
+-- Backfill any existing auth.users (e.g. Google users who signed in before schema setup)
+INSERT INTO public.profiles (id, email, full_name, avatar_url, role, profile_completed, is_active)
+SELECT
+  u.id,
+  COALESCE(u.email, ''),
+  COALESCE(u.raw_user_meta_data ->> 'full_name', u.raw_user_meta_data ->> 'name', ''),
+  COALESCE(u.raw_user_meta_data ->> 'avatar_url', u.raw_user_meta_data ->> 'picture', ''),
+  'buyer',
+  FALSE,
+  TRUE
+FROM auth.users u
+ON CONFLICT (id) DO NOTHING;
+
+-- ------------------------------------------------------------
+-- GRANTS (Required for PostgREST roles; RLS still enforces row access)
+-- ------------------------------------------------------------
+GRANT USAGE ON SCHEMA public TO anon, authenticated, service_role;
+GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO authenticated;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO authenticated;
+GRANT SELECT ON public.properties, public.property_images, public.profiles TO anon;
+
+-- Refresh PostgREST schema cache immediately
+NOTIFY pgrst, 'reload schema';
