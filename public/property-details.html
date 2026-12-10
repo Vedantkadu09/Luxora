@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Property Details — LUXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container">
+      <div id="details-status-box" class="surface-card" style="text-align: center; max-width: 640px; margin: 0 auto;">
+        Loading property details...
+      </div>
+
+      <div id="property-details-root" hidden>
+        <!-- Gallery -->
+        <div class="details-gallery-wrap">
+          <div class="gallery-main-frame">
+            <img id="gallery-main-img" src="/assets/images/property-residential.jpg" alt="Property photo" />
+            <button type="button" id="gallery-prev-btn" class="gallery-nav-btn gallery-nav-btn--prev" aria-label="Previous photo">
+              &lsaquo;
+            </button>
+            <button type="button" id="gallery-next-btn" class="gallery-nav-btn gallery-nav-btn--next" aria-label="Next photo">
+              &rsaquo;
+            </button>
+            <div class="gallery-counter-pill" id="gallery-counter">1 / 1</div>
+          </div>
+          <div id="gallery-thumbs" class="gallery-thumbs"></div>
+        </div>
+
+        <!-- Main Two-Column Content -->
+        <div class="details-layout">
+          <div>
+            <div class="surface-card" style="margin-bottom: 24px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+                <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                  <span class="badge badge-navy" id="detail-listing-type">For Sale</span>
+                  <span class="badge badge-gold" id="detail-category">Residential</span>
+                  <span class="badge badge-light" id="detail-rera-badge" hidden></span>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" id="detail-save-btn" class="btn btn-outline btn-sm">
+                    Save to Favourites
+                  </button>
+                  <button type="button" id="detail-compare-btn" class="btn btn-outline btn-sm">
+                    + Compare
+                  </button>
+                </div>
+              </div>
+
+              <h1 id="detail-title" style="font-size: clamp(1.9rem, 3vw, 2.5rem); color: var(--color-navy-900); margin-bottom: 8px;"></h1>
+              <p id="detail-location" style="color: var(--color-text-secondary); font-size: 0.96rem; margin-bottom: 14px;"></p>
+
+              <div style="display: flex; align-items: baseline; gap: 16px; flex-wrap: wrap;">
+                <div id="detail-price" style="font-family: var(--font-display); font-size: 2.2rem; font-weight: 700; color: var(--color-navy-900);"></div>
+                <span id="detail-deposit" style="color: var(--color-text-secondary); font-size: 0.9rem;" hidden></span>
+              </div>
+
+              <div class="details-specs-grid">
+                <div class="property-spec">
+                  <span class="property-spec-label">Area</span>
+                  <span class="property-spec-value" id="detail-area">—</span>
+                </div>
+                <div class="property-spec">
+                  <span class="property-spec-label">Configuration</span>
+                  <span class="property-spec-value" id="detail-bhk">—</span>
+                </div>
+                <div class="property-spec">
+                  <span class="property-spec-label">Bathrooms</span>
+                  <span class="property-spec-value" id="detail-bathrooms">—</span>
+                </div>
+                <div class="property-spec">
+                  <span class="property-spec-label">Furnishing</span>
+                  <span class="property-spec-value" id="detail-furnishing">—</span>
+                </div>
+              </div>
+
+              <h2 style="font-size: 1.5rem; color: var(--color-navy-900); margin-bottom: 10px;">
+                Property Description
+              </h2>
+              <p id="detail-description" style="color: var(--color-text-secondary); white-space: pre-line; line-height: 1.7; margin-bottom: 24px;"></p>
+
+              <h2 style="font-size: 1.5rem; color: var(--color-navy-900);">Amenities</h2>
+              <div id="detail-amenities" class="amenities-chip-list"></div>
+            </div>
+          </div>
+
+          <!-- Seller & Enquiry Sidebar -->
+          <aside style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="surface-card">
+              <span class="eyebrow">Owner / Seller</span>
+              <h2 id="detail-seller-name" style="font-size: 1.55rem; color: var(--color-navy-900); margin-bottom: 6px;"></h2>
+              <p id="detail-seller-city" style="color: var(--color-text-secondary); font-size: 0.9rem; margin-bottom: 12px;"></p>
+              <div style="padding-top: 12px; border-top: 1px solid var(--color-border);">
+                <div class="contact-info-label">Available Contact</div>
+                <div class="contact-info-value" id="detail-contact-info">—</div>
+              </div>
+            </div>
+
+            <div class="surface-card">
+              <span class="eyebrow">Direct Enquiry</span>
+              <h2 style="font-size: 1.55rem; color: var(--color-navy-900); margin-bottom: 12px;">
+                Contact Property Owner
+              </h2>
+              <div id="detail-enquiry-alert" class="auth-alert" hidden></div>
+              <form id="detail-enquiry-form" style="display: flex; flex-direction: column; gap: 14px;">
+                <div class="form-field">
+                  <label for="enquiry-phone" class="form-label">Your Phone</label>
+                  <input id="enquiry-phone" type="tel" class="form-control" placeholder="+91 98765 43210" />
+                </div>
+                <div class="form-field">
+                  <label for="enquiry-message" class="form-label">Message</label>
+                  <textarea
+                    id="enquiry-message"
+                    rows="4"
+                    class="form-control"
+                    required
+                    minlength="5"
+                    placeholder="I am interested in scheduling a visit or discussing pricing..."
+                  ></textarea>
+                </div>
+                <button type="submit" id="enquiry-submit-btn" class="btn btn-primary">
+                  Send Enquiry
+                </button>
+              </form>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Similar Properties -->
+        <section style="margin-top: 56px;">
+          <div class="dashboard-section-head">
+            <h2>Similar Properties</h2>
+            <a href="/explore" class="btn btn-outline btn-sm">Explore More</a>
+          </div>
+          <div id="similar-properties-grid" class="properties-grid"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/js/core/supabaseClient.js"></script>
+  <script src="/js/core/apiClient.js"></script>
+  <script src="/js/core/ui.js"></script>
+  <script src="/js/core/authGuard.js"></script>
+  <script src="/js/pages/propertyDetails.js"></script>
+</body>
+</html>

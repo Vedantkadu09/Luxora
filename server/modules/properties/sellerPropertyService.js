@@ -1,3 +1,4 @@
+const { env } = require('../../config/env');
 const { requireSupabase } = require('../../config/supabase');
 const {
   VALID_LISTING_TYPES,
@@ -270,7 +271,14 @@ async function updateSellerPropertyStatus(sellerId, propertyId, nextStatus) {
 
 async function deleteSellerProperty(sellerId, propertyId) {
   const db = requireSupabase({ admin: true });
-  await assertPropertyOwnership(db, propertyId, sellerId);
+  const existing = await assertPropertyOwnership(db, propertyId, sellerId);
+
+  const storagePaths = (existing.property_images || [])
+    .map((img) => img.storage_path)
+    .filter(Boolean);
+  if (storagePaths.length > 0) {
+    await db.storage.from(env.propertyBucket).remove(storagePaths);
+  }
 
   const { error } = await db
     .from('properties')

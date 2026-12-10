@@ -275,6 +275,40 @@ async function getPropertyById(propertyId, viewerProfile = null) {
 }
 
 /**
+ * Finds up to 3 active properties similar in category or city.
+ */
+async function getSimilarProperties(property, limit = 3) {
+  const db = getReadClient();
+  if (!db || !property) return [];
+
+  const { data, error } = await db
+    .from('properties')
+    .select(
+      `
+      id, seller_id, title, listing_type, category,
+      asking_price, monthly_rent, city, locality,
+      area_sqft, bhk, bathrooms, furnishing_status, status,
+      property_images (id, image_url, display_order, is_primary)
+    `
+    )
+    .eq('status', 'active')
+    .eq('category', property.category)
+    .neq('id', property.id)
+    .order('created_at', { ascending: false })
+    .limit(limit * 2);
+
+  if (error || !data) return [];
+
+  const sorted = [...data].sort((a, b) => {
+    const aSameCity = a.city?.toLowerCase() === property.city?.toLowerCase() ? 0 : 1;
+    const bSameCity = b.city?.toLowerCase() === property.city?.toLowerCase() ? 0 : 1;
+    return aSameCity - bSameCity;
+  });
+
+  return sorted.slice(0, limit).map(normalizePropertyRecord);
+}
+
+/**
  * Records a recently viewed property for an authenticated user.
  */
 async function recordRecentlyViewed(userId, propertyId) {
@@ -390,6 +424,7 @@ module.exports = {
   normalizePropertyRecord,
   listActiveProperties,
   getPropertyById,
+  getSimilarProperties,
   recordRecentlyViewed,
   getBuyerDashboardData,
 };

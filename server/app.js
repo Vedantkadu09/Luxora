@@ -57,6 +57,7 @@ const pageRoutes = {
   '/add-property': 'add-property.html',
   '/edit-property': 'edit-property.html',
   '/my-listings': 'my-listings.html',
+  '/property-details': 'property-details.html',
 };
 
 Object.entries(pageRoutes).forEach(([routePath, fileName]) => {

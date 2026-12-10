@@ -40,5 +40,6 @@ See [docs/architecture.md](docs/architecture.md) for the complete system design 
 - **Milestone 3:** Blurred login screen overlay around Supabase Authentication, `/api/auth/me`, and password reset flow (Completed)
 - **Milestone 4:** User profiles, Buyer/Seller onboarding, avatar upload, account settings & RBAC middleware (Completed)
 - **Milestone 5:** Buyer Dashboard, multi-criteria property exploration & search activity (Completed)
-- **Milestone 6:** Seller Dashboard, Add/Edit/Delete property listings & My Listings status management (Current)
-- **Milestone 7–13:** Property details & image storage, favourites & comparison, enquiries & notifications, Admin Dashboard, AI integration, testing, Docker & CI/CD.
+- **Milestone 6:** Seller Dashboard, Add/Edit/Delete property listings & My Listings status management (Completed)
+- **Milestone 7:** Property Details page, interactive image gallery & Supabase Storage multi-image upload (Current)
+- **Milestone 8–13:** Favourites & comparison, enquiries & notifications, Admin Dashboard, AI integration, testing, Docker & CI/CD.

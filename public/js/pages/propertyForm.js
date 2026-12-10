@@ -233,8 +233,25 @@
             </div>
           </div>
 
-          <div class="auth-alert auth-alert--info" style="margin: 0;">
-            Property Images: Multi-photo upload &amp; Supabase Storage gallery management will be enabled in Milestone 7.
+          <div class="form-field">
+            <span class="form-label">Property Images (Up to 10 photos, max 5 MB each)</span>
+            <div class="image-upload-dropzone">
+              <p style="color: var(--color-text-secondary); margin-bottom: 10px; font-size: 0.92rem;">
+                Upload high-resolution JPEG, PNG, or WebP photographs of your property.
+              </p>
+              <label for="prop-images-input" class="btn btn-outline btn-sm" style="cursor: pointer;">
+                Select Property Photos
+              </label>
+              <input
+                id="prop-images-input"
+                type="file"
+                accept="image/jpeg,image/png,image/webp"
+                multiple
+                hidden
+              />
+            </div>
+            <div id="existing-images-grid" class="image-preview-grid" hidden></div>
+            <div id="pending-images-grid" class="image-preview-grid" hidden></div>
           </div>
         </div>
       </div>
@@ -350,6 +367,128 @@
     };
   }
 
+  let pendingFiles = [];
+  let existingImages = [];
+
+  function renderPendingFiles(form) {
+    const grid = form.querySelector('#pending-images-grid');
+    if (!grid) return;
+
+    if (pendingFiles.length === 0) {
+      grid.hidden = true;
+      grid.innerHTML = '';
+      return;
+    }
+
+    grid.hidden = false;
+    grid.innerHTML = pendingFiles
+      .map((file, idx) => {
+        const objectUrl = URL.createObjectURL(file);
+        return `
+          <div class="image-preview-card">
+            <img src="${objectUrl}" alt="${window.LuxoraUI.escapeHtml(file.name)}" />
+            <div class="image-preview-actions">
+              <span class="badge badge-gold">Queued</span>
+              <button type="button" class="auth-link-btn" data-remove-pending="${idx}">Remove</button>
+            </div>
+          </div>
+        `;
+      })
+      .join('');
+
+    grid.querySelectorAll('[data-remove-pending]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-remove-pending'));
+        pendingFiles = pendingFiles.filter((_, i) => i !== idx);
+        renderPendingFiles(form);
+      });
+    });
+  }
+
+  function renderExistingImages(form, propertyId) {
+    const grid = form.querySelector('#existing-images-grid');
+    if (!grid) return;
+
+    if (!existingImages || existingImages.length === 0) {
+      grid.hidden = true;
+      grid.innerHTML = '';
+      return;
+    }
+
+    grid.hidden = false;
+    grid.innerHTML = existingImages
+      .map(
+        (img) => `
+        <div class="image-preview-card">
+          <img src="${window.LuxoraUI.escapeHtml(img.image_url)}" alt="Uploaded property photo" />
+          <div class="image-preview-actions">
+            ${
+              img.is_primary
+                ? '<span class="badge badge-navy">Cover</span>'
+                : `<button type="button" class="auth-link-btn" data-set-primary="${window.LuxoraUI.escapeHtml(img.id)}">Set Cover</button>`
+            }
+            <button
+              type="button"
+              class="auth-link-btn"
+              style="color: var(--color-danger);"
+              data-delete-image="${window.LuxoraUI.escapeHtml(img.id)}"
+            >
+              Delete
+            </button>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+
+    grid.querySelectorAll('[data-set-primary]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const imageId = btn.getAttribute('data-set-primary');
+        try {
+          await window.LuxoraAPI.patch(
+            `/api/seller/listings/${encodeURIComponent(propertyId)}/images/${encodeURIComponent(imageId)}/primary`,
+            {}
+          );
+          existingImages = existingImages.map((img) => ({
+            ...img,
+            is_primary: img.id === imageId,
+          }));
+          renderExistingImages(form, propertyId);
+          window.LuxoraUI.showToast('Cover photo updated.');
+        } catch (err) {
+          window.LuxoraUI.showToast(err.message || 'Could not update cover photo.');
+        }
+      });
+    });
+
+    grid.querySelectorAll('[data-delete-image]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const imageId = btn.getAttribute('data-delete-image');
+        try {
+          await window.LuxoraAPI.delete(
+            `/api/seller/listings/${encodeURIComponent(propertyId)}/images/${encodeURIComponent(imageId)}`
+          );
+          existingImages = existingImages.filter((img) => img.id !== imageId);
+          renderExistingImages(form, propertyId);
+          window.LuxoraUI.showToast('Photo deleted.');
+        } catch (err) {
+          window.LuxoraUI.showToast(err.message || 'Could not delete photo.');
+        }
+      });
+    });
+  }
+
+  async function uploadSelectedImages(propertyId) {
+    if (pendingFiles.length === 0) return;
+    const formData = new FormData();
+    pendingFiles.forEach((file) => formData.append('images', file));
+    await window.LuxoraAPI.request(`/api/seller/listings/${encodeURIComponent(propertyId)}/images`, {
+      method: 'POST',
+      body: formData,
+    });
+    pendingFiles = [];
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     const mode = document.body.getAttribute('data-form-mode') || 'add';
     window.LuxoraUI.renderNavbar(mode === 'add' ? 'add-property' : 'my-listings');
@@ -362,6 +501,20 @@
     const defaultContact = state.profile.phone || state.profile.email || '';
     renderFormFields(form, mode, defaultContact);
     syncConditionalFields(form);
+
+    const fileInput = form.querySelector('#prop-images-input');
+    fileInput?.addEventListener('change', () => {
+      const selected = Array.from(fileInput.files || []);
+      const combined = [...pendingFiles, ...selected];
+      if (existingImages.length + combined.length > 10) {
+        showAlert('error', 'You can upload up to 10 images per property listing.');
+        fileInput.value = '';
+        return;
+      }
+      pendingFiles = combined;
+      renderPendingFiles(form);
+      fileInput.value = '';
+    });
 
     const params = new URLSearchParams(window.location.search);
     const editId = params.get('id');
@@ -376,6 +529,8 @@
       try {
         const res = await window.LuxoraAPI.get(`/api/seller/listings/${encodeURIComponent(editId)}`);
         populateFormForEdit(form, res.property);
+        existingImages = Array.isArray(res.property.images) ? res.property.images : [];
+        renderExistingImages(form, editId);
       } catch (err) {
         showAlert('error', err.message || 'Could not load property for editing.');
         form.hidden = true;
@@ -392,13 +547,23 @@
 
       try {
         const payload = collectFormPayload(form);
+        let propertyId = editId;
+
         if (mode === 'edit') {
           await window.LuxoraAPI.put(`/api/seller/listings/${encodeURIComponent(editId)}`, payload);
-          window.LuxoraUI.showToast('Listing updated successfully!');
         } else {
-          await window.LuxoraAPI.post('/api/seller/listings', payload);
-          window.LuxoraUI.showToast('Listing published successfully!');
+          const created = await window.LuxoraAPI.post('/api/seller/listings', payload);
+          propertyId = created.property?.id;
         }
+
+        if (propertyId && pendingFiles.length > 0) {
+          submitBtn.textContent = 'Uploading photos...';
+          await uploadSelectedImages(propertyId);
+        }
+
+        window.LuxoraUI.showToast(
+          mode === 'edit' ? 'Listing updated successfully!' : 'Listing published successfully!'
+        );
         window.setTimeout(() => {
           window.location.href = '/my-listings';
         }, 700);

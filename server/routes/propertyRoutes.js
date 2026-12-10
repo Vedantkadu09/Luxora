@@ -37,7 +37,8 @@ router.get('/:id', async (req, res, next) => {
     }
 
     const property = await propertyService.getPropertyById(req.params.id, viewerProfile);
-    res.json({ property });
+    const similarProperties = await propertyService.getSimilarProperties(property, 3);
+    res.json({ property, similarProperties });
   } catch (err) {
     next(err);
   }

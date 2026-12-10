@@ -53,6 +53,9 @@
               </p>
             </div>
             <div class="seller-listing-actions">
+              <a href="/property-details?id=${encodeURIComponent(item.id)}" class="btn btn-outline btn-sm">
+                View
+              </a>
               <a href="/edit-property?id=${encodeURIComponent(item.id)}" class="btn btn-outline btn-sm">
                 Edit
               </a>
