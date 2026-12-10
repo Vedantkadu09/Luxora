@@ -38,12 +38,19 @@
         authState.profile && authState.profile.profile_completed
           ? '/profile'
           : '/onboarding';
-      const dashboardLink =
-        authState.profile &&
-        authState.profile.profile_completed &&
-        authState.profile.role === 'buyer'
-          ? `<a href="/buyer-dashboard" class="navbar-link ${window.location.pathname === '/buyer-dashboard' ? 'is-active' : ''}">Dashboard</a>`
-          : '';
+      const role = authState.profile?.role;
+      let dashboardLink = '';
+      if (authState.profile && authState.profile.profile_completed) {
+        if (role === 'buyer') {
+          dashboardLink = `<a href="/buyer-dashboard" class="navbar-link ${window.location.pathname === '/buyer-dashboard' ? 'is-active' : ''}">Dashboard</a>`;
+        } else if (role === 'seller') {
+          dashboardLink = `
+            <a href="/seller-dashboard" class="navbar-link ${window.location.pathname === '/seller-dashboard' ? 'is-active' : ''}">Dashboard</a>
+            <a href="/my-listings" class="navbar-link ${window.location.pathname === '/my-listings' ? 'is-active' : ''}">My Listings</a>
+            <a href="/add-property" class="btn btn-gold btn-sm">+ Add Property</a>
+          `;
+        }
+      }
 
       return `
         ${dashboardLink}

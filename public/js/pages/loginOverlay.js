@@ -9,6 +9,7 @@
     return {
       siteRoot: document.getElementById('site-root'),
       overlay: document.getElementById('auth-overlay'),
+      closeBtn: document.getElementById('auth-close-btn'),
       title: document.getElementById('auth-card-title'),
       subtitle: document.getElementById('auth-card-subtitle'),
       tabs: document.getElementById('auth-mode-tabs'),
@@ -101,18 +102,16 @@
     }
   }
 
-  function lockSite() {
-    const { siteRoot, overlay } = getEls();
-    if (siteRoot) siteRoot.classList.add('site-root--locked');
+  function openModal() {
+    const { overlay } = getEls();
     if (overlay) {
       overlay.classList.remove('is-hidden');
       overlay.setAttribute('aria-hidden', 'false');
     }
   }
 
-  function unlockSite() {
-    const { siteRoot, overlay } = getEls();
-    if (siteRoot) siteRoot.classList.remove('site-root--locked');
+  function closeModal() {
+    const { overlay } = getEls();
     if (overlay) {
       overlay.classList.add('is-hidden');
       overlay.setAttribute('aria-hidden', 'true');
@@ -121,7 +120,7 @@
 
   function handlePostLoginRouting(authState) {
     if (!authState || !authState.user) return;
-    unlockSite();
+    closeModal();
 
     const profile = authState.profile;
     if (!profile || !profile.profile_completed) {
@@ -257,12 +256,31 @@
       });
     }
 
+    if (els.closeBtn) {
+      els.closeBtn.addEventListener('click', closeModal);
+    }
+
+    if (els.overlay) {
+      els.overlay.addEventListener('click', (event) => {
+        if (event.target === els.overlay) {
+          closeModal();
+        }
+      });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && els.overlay && !els.overlay.classList.contains('is-hidden')) {
+        closeModal();
+      }
+    });
+
     els.form.addEventListener('submit', handleFormSubmit);
   }
 
   async function initOverlay() {
     bindEvents();
     setMode('signin');
+    closeModal();
 
     const authState = await window.LuxoraAuth.init('home');
     if (!authState.configured) {
@@ -270,22 +288,20 @@
         'info',
         'Setup required: Copy .env.example to .env and add your Supabase URL & keys to enable live login.'
       );
-      lockSite();
-    } else if (authState.user) {
-      if (!authState.profile || !authState.profile.profile_completed) {
-        window.location.href = '/onboarding';
-        return;
-      }
-      unlockSite();
-    } else {
-      lockSite();
+    } else if (authState.user && (!authState.profile || !authState.profile.profile_completed)) {
+      window.location.href = '/onboarding';
+      return;
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('auth') === 'login' && !authState.user) {
+      openModal();
+      window.history.replaceState({}, '', '/');
     }
 
     window.LuxoraAuth.subscribe((nextState) => {
       if (nextState.user) {
-        unlockSite();
-      } else {
-        lockSite();
+        closeModal();
       }
     });
   }
@@ -293,9 +309,16 @@
   window.LuxoraLoginOverlay = {
     open: () => {
       setMode('signin');
-      lockSite();
+      const authState = window.LuxoraAuth.getState();
+      if (!authState.configured) {
+        showAlert(
+          'info',
+          'Setup required: Copy .env.example to .env and add your Supabase URL & keys to enable live login.'
+        );
+      }
+      openModal();
     },
-    close: unlockSite,
+    close: closeModal,
     initOverlay,
   };
 })();

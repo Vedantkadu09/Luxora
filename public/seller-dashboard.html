@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Dashboard — LUXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+        <div>
+          <span class="eyebrow">Seller Workspace</span>
+          <h1 class="page-banner-title" id="seller-welcome-title">Seller Dashboard</h1>
+          <p class="page-banner-subtitle">
+            Manage your property portfolio, track listing statuses, and respond to buyer enquiries.
+          </p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <a href="/my-listings" class="btn btn-outline-light">My Listings</a>
+          <a href="/add-property" class="btn btn-gold">+ Add New Property</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Seller KPI Grid -->
+        <div class="dashboard-kpi-grid" style="grid-template-columns: repeat(5, 1fr);">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Listings</div>
+            <div class="kpi-value" id="seller-kpi-total">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active</div>
+            <div class="kpi-value" id="seller-kpi-active">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Pending</div>
+            <div class="kpi-value" id="seller-kpi-pending">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sold / Rented</div>
+            <div class="kpi-value" id="seller-kpi-sold">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total Enquiries</div>
+            <div class="kpi-value" id="seller-kpi-enquiries">0</div>
+          </div>
+        </div>
+
+        <!-- Recent Listings -->
+        <div class="dashboard-section">
+          <div class="dashboard-section-head">
+            <h2>Recent Listings</h2>
+            <a href="/my-listings" class="btn btn-outline btn-sm">Manage All Listings</a>
+          </div>
+          <div id="seller-recent-listings" class="enquiry-mini-list"></div>
+        </div>
+
+        <!-- Recent Activity / Enquiries -->
+        <div class="dashboard-section" style="margin-bottom: 0;">
+          <div class="dashboard-section-head">
+            <h2>Recent Buyer Enquiries</h2>
+          </div>
+          <div id="seller-recent-enquiries" class="enquiry-mini-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/js/core/supabaseClient.js"></script>
+  <script src="/js/core/apiClient.js"></script>
+  <script src="/js/core/ui.js"></script>
+  <script src="/js/core/authGuard.js"></script>
+  <script src="/js/pages/sellerDashboard.js"></script>
+</body>
+</html>

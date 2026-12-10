@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Add Property — LUXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body data-form-mode="add">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+        <div>
+          <span class="eyebrow">Seller Listing Studio</span>
+          <h1 class="page-banner-title">Add New Property</h1>
+          <p class="page-banner-subtitle">
+            Provide clear pricing, exact location details, specifications, and amenities for your listing.
+          </p>
+        </div>
+        <a href="/my-listings" class="btn btn-outline-light">Back to My Listings</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width: 920px;">
+        <div id="property-form-alert" class="auth-alert" hidden></div>
+        <form id="seller-property-form"></form>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/js/core/supabaseClient.js"></script>
+  <script src="/js/core/apiClient.js"></script>
+  <script src="/js/core/ui.js"></script>
+  <script src="/js/core/authGuard.js"></script>
+  <script src="/js/pages/propertyForm.js"></script>
+</body>
+</html>

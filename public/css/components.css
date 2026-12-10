@@ -374,19 +374,12 @@
   white-space: nowrap;
 }
 
-/* Blurred & Faded Background Website State (Before Login) */
+/* Website Root */
 .site-root {
-  transition: filter 340ms var(--ease-luxury), opacity 340ms var(--ease-luxury);
+  min-height: 100vh;
 }
 
-.site-root--locked {
-  filter: blur(7px) saturate(0.88);
-  opacity: 0.72;
-  pointer-events: none;
-  user-select: none;
-}
-
-/* Translucent Off-White Login Overlay */
+/* Sign In Modal Overlay (Shown only when user clicks Sign In) */
 .auth-overlay {
   position: fixed;
   inset: 0;
@@ -396,10 +389,8 @@
   justify-content: center;
   padding: 24px;
   overflow-y: auto;
-  background: rgba(248, 246, 241, 0.66);
-  backdrop-filter: blur(5px);
-  -webkit-backdrop-filter: blur(5px);
-  transition: opacity 260ms var(--ease-luxury), visibility 260ms var(--ease-luxury);
+  background: rgba(11, 18, 30, 0.45);
+  transition: opacity 220ms var(--ease-luxury), visibility 220ms var(--ease-luxury);
 }
 
 .auth-overlay.is-hidden {
@@ -409,13 +400,37 @@
 }
 
 .auth-card {
+  position: relative;
   width: 100%;
   max-width: 448px;
   background-color: var(--color-white);
   border: 1px solid var(--color-border-gold);
   border-radius: var(--radius-lg);
   padding: 34px 32px;
-  box-shadow: 0 28px 70px rgba(11, 18, 30, 0.2);
+  box-shadow: 0 28px 70px rgba(11, 18, 30, 0.24);
+}
+
+.auth-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-ivory);
+  color: var(--color-navy-900);
+  font-size: 1.25rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.auth-close-btn:hover {
+  background-color: var(--color-sand);
+  border-color: var(--color-gold-500);
 }
 
 .auth-card-header {

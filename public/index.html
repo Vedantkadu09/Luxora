@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="/css/pages.css" />
 </head>
 <body>
-  <div id="site-root" class="site-root site-root--locked">
+  <div id="site-root" class="site-root">
     <header id="site-header"></header>
 
     <main>
@@ -230,9 +230,12 @@
     <footer id="site-footer"></footer>
   </div>
 
-  <!-- Centered Login Card over Translucent Blurred Website Background -->
-  <div id="auth-overlay" class="auth-overlay" role="dialog" aria-modal="true" aria-labelledby="auth-card-title">
+  <!-- Sign In / Create Account Modal (Opens on Sign In click) -->
+  <div id="auth-overlay" class="auth-overlay is-hidden" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="auth-card-title">
     <section class="auth-card">
+      <button type="button" id="auth-close-btn" class="auth-close-btn" aria-label="Close Sign In modal">
+        &times;
+      </button>
       <div class="auth-card-header">
         <div class="auth-card-brand">
           <img
