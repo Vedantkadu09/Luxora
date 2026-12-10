@@ -129,6 +129,51 @@
     document.getElementById('next-page-btn')?.addEventListener('click', () => loadProperties(page + 1));
   }
 
+  function renderActiveFilterPills(params) {
+    const container = document.getElementById('explore-active-filters');
+    if (!container) return;
+
+    const labels = {
+      q: 'Keyword',
+      city: 'City',
+      locality: 'Locality',
+      type: 'Type',
+      category: 'Category',
+      minBudget: 'Min ₹',
+      maxBudget: 'Max ₹',
+      minArea: 'Min Sq.ft',
+      maxArea: 'Max Sq.ft',
+      bhk: 'BHK',
+      furnishing: 'Furnishing',
+    };
+
+    const chips = [];
+    FILTER_FIELDS.forEach((key) => {
+      const val = params.get(key);
+      if (val) {
+        chips.push(`
+          <span class="filter-pill-chip">
+            <span>${labels[key] || key}: ${window.LuxoraUI.escapeHtml(val)}</span>
+            <button type="button" data-clear-filter="${key}" aria-label="Remove ${labels[key] || key}">
+              &times;
+            </button>
+          </span>
+        `);
+      }
+    });
+
+    container.innerHTML = chips.join('');
+    container.querySelectorAll('[data-clear-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.getAttribute('data-clear-filter');
+        const form = document.getElementById('explore-filter-form');
+        const fieldEl = form?.elements.namedItem(key);
+        if (fieldEl) fieldEl.value = '';
+        loadProperties(1);
+      });
+    });
+  }
+
   async function loadProperties(page = 1, { recordHistory = false } = {}) {
     const grid = document.getElementById('explore-results-grid');
     const countEl = document.getElementById('explore-results-count');
@@ -138,6 +183,7 @@
     const queryStr = params.toString();
     const newUrl = queryStr ? `/explore?${queryStr}` : '/explore';
     window.history.replaceState({}, '', newUrl);
+    renderActiveFilterPills(params);
 
     if (recordHistory) {
       saveSearchActivity(params);
@@ -155,13 +201,7 @@
         document.getElementById('empty-reset-btn')?.addEventListener('click', resetFilters);
       } else {
         grid.innerHTML = result.items.map(window.LuxoraUI.renderPropertyCard).join('');
-        grid.querySelectorAll('[data-save-favourite]').forEach((btn) => {
-          btn.addEventListener('click', () => {
-            window.LuxoraUI.showToast(
-              'Favourites & side-by-side comparison actions will connect in Milestone 8.'
-            );
-          });
-        });
+        await window.LuxoraActions.bindPropertyCardActions(grid);
       }
 
       renderPagination(result.total, result.page, result.limit);

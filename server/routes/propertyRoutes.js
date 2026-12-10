@@ -2,6 +2,7 @@ const express = require('express');
 const { requireAuth, extractBearerToken } = require('../middleware/authMiddleware');
 const authService = require('../modules/auth/authService');
 const propertyService = require('../modules/properties/propertyService');
+const favouriteService = require('../modules/favourites/favouriteService');
 
 const router = express.Router();
 
@@ -12,6 +13,19 @@ const router = express.Router();
 router.get('/', async (req, res, next) => {
   try {
     const result = await propertyService.listActiveProperties(req.query);
+    res.json(result);
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * GET /api/properties/compare?ids=id1,id2,...
+ * Compares 1-4 active properties side by side with computed price/sq.ft insights.
+ */
+router.get('/compare', async (req, res, next) => {
+  try {
+    const result = await favouriteService.getPropertiesForComparison(req.query.ids);
     res.json(result);
   } catch (err) {
     next(err);

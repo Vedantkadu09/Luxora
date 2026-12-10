@@ -6,6 +6,7 @@ const profileRoutes = require('./routes/profileRoutes');
 const propertyRoutes = require('./routes/propertyRoutes');
 const buyerRoutes = require('./routes/buyerRoutes');
 const sellerRoutes = require('./routes/sellerRoutes');
+const favouriteRoutes = require('./routes/favouriteRoutes');
 const { apiNotFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -21,6 +22,7 @@ app.use('/api/profile', profileRoutes);
 app.use('/api/properties', propertyRoutes);
 app.use('/api/buyer', buyerRoutes);
 app.use('/api/seller', sellerRoutes);
+app.use('/api/favourites', favouriteRoutes);
 app.use('/api', apiNotFoundHandler);
 
 // Serve Supabase browser UMD bundle locally so plain HTML/JS works without a bundler
@@ -58,6 +60,8 @@ const pageRoutes = {
   '/edit-property': 'edit-property.html',
   '/my-listings': 'my-listings.html',
   '/property-details': 'property-details.html',
+  '/favourites': 'favourites.html',
+  '/compare': 'compare.html',
 };
 
 Object.entries(pageRoutes).forEach(([routePath, fileName]) => {

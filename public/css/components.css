@@ -433,6 +433,41 @@
   border-color: var(--color-gold-500);
 }
 
+.btn-active-gold {
+  background-color: var(--color-gold-100);
+  border-color: var(--color-gold-500);
+  color: var(--color-navy-900);
+}
+
+/* Floating Compare Tray */
+.compare-tray {
+  position: fixed;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  z-index: 120;
+  background-color: var(--color-navy-950);
+  color: var(--color-white);
+  border: 1px solid var(--color-border-gold);
+  border-radius: var(--radius-pill);
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  box-shadow: var(--shadow-lg);
+  font-size: 0.88rem;
+}
+
+@media (max-width: 640px) {
+  .compare-tray {
+    width: calc(100% - 24px);
+    border-radius: var(--radius-md);
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+}
+
 .auth-card-header {
   text-align: center;
   margin-bottom: 24px;

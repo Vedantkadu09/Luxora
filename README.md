@@ -41,5 +41,6 @@ See [docs/architecture.md](docs/architecture.md) for the complete system design 
 - **Milestone 4:** User profiles, Buyer/Seller onboarding, avatar upload, account settings & RBAC middleware (Completed)
 - **Milestone 5:** Buyer Dashboard, multi-criteria property exploration & search activity (Completed)
 - **Milestone 6:** Seller Dashboard, Add/Edit/Delete property listings & My Listings status management (Completed)
-- **Milestone 7:** Property Details page, interactive image gallery & Supabase Storage multi-image upload (Current)
-- **Milestone 8–13:** Favourites & comparison, enquiries & notifications, Admin Dashboard, AI integration, testing, Docker & CI/CD.
+- **Milestone 7:** Property Details page, interactive image gallery & Supabase Storage multi-image upload (Completed)
+- **Milestone 8:** Favourites shortlist, side-by-side Property Comparison & active search filter pills (Current)
+- **Milestone 9–13:** Enquiries & notifications, Admin Dashboard, AI integration, testing, Docker & CI/CD.

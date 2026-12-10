@@ -155,32 +155,13 @@
       phoneInput.value = authState.profile.phone;
     }
 
-    compareBtn?.addEventListener('click', () => {
-      try {
-        const list = JSON.parse(localStorage.getItem('luxora_compare_ids') || '[]');
-        if (list.includes(property.id)) {
-          window.LuxoraUI.showToast('This property is already in your comparison list.');
-          return;
-        }
-        if (list.length >= 4) {
-          window.LuxoraUI.showToast('You can compare up to 4 properties at once.');
-          return;
-        }
-        list.push(property.id);
-        localStorage.setItem('luxora_compare_ids', JSON.stringify(list));
-        window.LuxoraUI.showToast(`Added to compare (${list.length}/4). Compare page arrives in Milestone 8.`);
-      } catch (_ignore) {
-        window.LuxoraUI.showToast('Could not update comparison list.');
-      }
-    });
-
-    saveBtn?.addEventListener('click', async () => {
-      if (!authState?.user) {
-        window.LuxoraUI.showToast('Please sign in to save properties to favourites.');
-        return;
-      }
-      window.LuxoraUI.showToast('Favourites API & dedicated page will connect in Milestone 8.');
-    });
+    if (saveBtn) {
+      saveBtn.setAttribute('data-save-favourite', property.id);
+    }
+    if (compareBtn) {
+      compareBtn.setAttribute('data-compare-toggle', property.id);
+    }
+    window.LuxoraActions.bindPropertyCardActions(document);
 
     enquiryForm?.addEventListener('submit', async (e) => {
       e.preventDefault();

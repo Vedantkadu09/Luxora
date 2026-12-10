@@ -136,6 +136,22 @@
         'Save properties you like to shortlist and compare them later.'
       );
       renderEnquiries(data.enquiries);
+
+      await window.LuxoraActions.bindPropertyCardActions(document, {
+        onFavouriteChange: async () => {
+          const refreshed = await window.LuxoraAPI.get('/api/buyer/dashboard');
+          document.getElementById('kpi-saved').textContent = String(refreshed.stats?.savedCount ?? 0);
+          renderPropertySection(
+            'buyer-saved-grid',
+            refreshed.savedProperties,
+            'No Saved Properties Yet',
+            'Save properties you like to shortlist and compare them later.'
+          );
+          await window.LuxoraActions.bindPropertyCardActions(
+            document.getElementById('buyer-saved-grid')
+          );
+        },
+      });
     } catch (err) {
       window.LuxoraUI.showToast(err.message || 'Could not load Buyer Dashboard.');
     }

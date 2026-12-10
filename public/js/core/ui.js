@@ -42,7 +42,11 @@
       let dashboardLink = '';
       if (authState.profile && authState.profile.profile_completed) {
         if (role === 'buyer') {
-          dashboardLink = `<a href="/buyer-dashboard" class="navbar-link ${window.location.pathname === '/buyer-dashboard' ? 'is-active' : ''}">Dashboard</a>`;
+          dashboardLink = `
+            <a href="/buyer-dashboard" class="navbar-link ${window.location.pathname === '/buyer-dashboard' ? 'is-active' : ''}">Dashboard</a>
+            <a href="/favourites" class="navbar-link ${window.location.pathname === '/favourites' ? 'is-active' : ''}">Favourites</a>
+            <a href="/compare" class="navbar-link ${window.location.pathname === '/compare' ? 'is-active' : ''}">Compare</a>
+          `;
         } else if (role === 'seller') {
           dashboardLink = `
             <a href="/seller-dashboard" class="navbar-link ${window.location.pathname === '/seller-dashboard' ? 'is-active' : ''}">Dashboard</a>
@@ -304,17 +308,181 @@
             <a href="/property-details?id=${encodeURIComponent(property.id)}" class="btn btn-primary btn-sm">
               View Details
             </a>
-            <button
-              type="button"
-              class="btn btn-outline btn-sm"
-              data-save-favourite="${escapeHtml(property.id)}"
-            >
-              Save
-            </button>
+            <div style="display: flex; gap: 6px;">
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-compare-toggle="${escapeHtml(property.id)}"
+              >
+                + Compare
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm"
+                data-save-favourite="${escapeHtml(property.id)}"
+              >
+                Save
+              </button>
+            </div>
           </div>
         </div>
       </article>
     `;
+  }
+
+  const COMPARE_KEY = 'luxora_compare_ids';
+  let cachedSavedIds = new Set();
+
+  function getCompareIds() {
+    try {
+      const parsed = JSON.parse(localStorage.getItem(COMPARE_KEY) || '[]');
+      return Array.isArray(parsed) ? parsed.slice(0, 4) : [];
+    } catch (_ignore) {
+      return [];
+    }
+  }
+
+  function setCompareIds(ids) {
+    localStorage.setItem(COMPARE_KEY, JSON.stringify(ids.slice(0, 4)));
+    renderCompareTray();
+  }
+
+  function toggleCompareId(propertyId) {
+    const ids = getCompareIds();
+    const exists = ids.includes(propertyId);
+    if (exists) {
+      const next = ids.filter((id) => id !== propertyId);
+      setCompareIds(next);
+      showToast('Removed from comparison.');
+      return false;
+    }
+    if (ids.length >= 4) {
+      showToast('You can compare up to 4 properties at once.');
+      return true;
+    }
+    setCompareIds([...ids, propertyId]);
+    showToast(`Added to compare (${ids.length + 1}/4).`);
+    return true;
+  }
+
+  function renderCompareTray() {
+    const ids = getCompareIds();
+    let tray = document.getElementById('luxora-compare-tray');
+
+    if (ids.length === 0 || window.location.pathname === '/compare') {
+      tray?.remove();
+      return;
+    }
+
+    if (!tray) {
+      tray = document.createElement('div');
+      tray.id = 'luxora-compare-tray';
+      tray.className = 'compare-tray';
+      document.body.appendChild(tray);
+    }
+
+    tray.innerHTML = `
+      <span><strong>${ids.length} / 4</strong> properties selected for comparison</span>
+      <div style="display: flex; gap: 8px; align-items: center;">
+        <button type="button" class="btn btn-outline-light btn-sm" id="tray-clear-compare">Clear</button>
+        <a href="/compare" class="btn btn-gold btn-sm">Compare Now</a>
+      </div>
+    `;
+
+    tray.querySelector('#tray-clear-compare')?.addEventListener('click', () => {
+      setCompareIds([]);
+      document.querySelectorAll('[data-compare-toggle]').forEach((btn) => {
+        btn.classList.remove('btn-active-gold');
+        btn.textContent = '+ Compare';
+      });
+    });
+  }
+
+  async function syncSavedIds() {
+    const auth = window.LuxoraAuth?.getState?.();
+    if (!auth?.user || auth?.profile?.role !== 'buyer' || !window.LuxoraAPI) {
+      cachedSavedIds = new Set();
+      return cachedSavedIds;
+    }
+
+    try {
+      const res = await window.LuxoraAPI.get('/api/favourites');
+      cachedSavedIds = new Set(res.propertyIds || []);
+    } catch (_ignore) {
+      cachedSavedIds = new Set();
+    }
+    return cachedSavedIds;
+  }
+
+  function updateButtonStates(root = document) {
+    const compareIds = getCompareIds();
+
+    root.querySelectorAll('[data-compare-toggle]').forEach((btn) => {
+      const id = btn.getAttribute('data-compare-toggle');
+      const active = compareIds.includes(id);
+      btn.classList.toggle('btn-active-gold', active);
+      btn.textContent = active ? 'In Compare' : '+ Compare';
+    });
+
+    root.querySelectorAll('[data-save-favourite]').forEach((btn) => {
+      const id = btn.getAttribute('data-save-favourite');
+      const saved = cachedSavedIds.has(id);
+      btn.classList.toggle('btn-active-gold', saved);
+      btn.textContent = saved ? 'Saved' : 'Save';
+    });
+
+    renderCompareTray();
+  }
+
+  async function bindPropertyCardActions(root = document, { onFavouriteChange } = {}) {
+    await syncSavedIds();
+    updateButtonStates(root);
+
+    root.querySelectorAll('[data-compare-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-compare-toggle');
+        toggleCompareId(id);
+        updateButtonStates(root);
+      });
+    });
+
+    root.querySelectorAll('[data-save-favourite]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const auth = window.LuxoraAuth?.getState?.();
+        if (!auth?.user) {
+          showToast('Please sign in as a Buyer to save favourites.');
+          return;
+        }
+        if (auth?.profile?.role !== 'buyer') {
+          showToast('Switch to a Buyer account in Settings to save favourites.');
+          return;
+        }
+
+        const id = btn.getAttribute('data-save-favourite');
+        const wasSaved = cachedSavedIds.has(id);
+        btn.disabled = true;
+
+        try {
+          if (wasSaved) {
+            await window.LuxoraAPI.delete(`/api/favourites/${encodeURIComponent(id)}`);
+            cachedSavedIds.delete(id);
+            showToast('Removed from favourites.');
+          } else {
+            await window.LuxoraAPI.post('/api/favourites', { propertyId: id });
+            cachedSavedIds.add(id);
+            showToast('Saved to favourites.');
+          }
+          updateButtonStates(root);
+          if (typeof onFavouriteChange === 'function') {
+            onFavouriteChange(id, !wasSaved);
+          }
+        } catch (err) {
+          showToast(err.message || 'Could not update favourite.');
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    });
   }
 
   window.LuxoraUI = {
@@ -326,5 +494,15 @@
     formatCategoryLabel,
     formatFurnishingLabel,
     renderPropertyCard,
+  };
+
+  window.LuxoraActions = {
+    getCompareIds,
+    setCompareIds,
+    toggleCompareId,
+    renderCompareTray,
+    syncSavedIds,
+    updateButtonStates,
+    bindPropertyCardActions,
   };
 })();
