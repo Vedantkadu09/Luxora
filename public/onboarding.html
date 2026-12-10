@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Your Profile — LUXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Welcome to LUXORA</span>
+        <h1 class="page-banner-title">Complete Your Profile Setup</h1>
+        <p class="page-banner-subtitle">
+          Select whether you are joining as a Property Buyer or Seller and complete your contact details.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container" style="max-width: 760px;">
+        <div class="surface-card">
+          <div id="onboarding-alert" class="auth-alert" hidden></div>
+
+          <form id="onboarding-form" style="display: flex; flex-direction: column; gap: 22px;">
+            <div class="form-field">
+              <span class="form-label">Select Your Account Role</span>
+              <div class="role-selector-grid" id="role-selector-grid">
+                <label class="role-option-card is-selected" data-role-card="buyer">
+                  <input type="radio" name="role" value="buyer" checked />
+                  <span class="badge badge-gold" style="align-self: flex-start;">Discover &amp; Enquire</span>
+                  <span class="role-option-title">Buyer</span>
+                  <span class="role-option-desc">
+                    Explore verified listings, save favourites, compare properties, and contact owners.
+                  </span>
+                </label>
+
+                <label class="role-option-card" data-role-card="seller">
+                  <input type="radio" name="role" value="seller" />
+                  <span class="badge badge-navy" style="align-self: flex-start;">List &amp; Manage</span>
+                  <span class="role-option-title">Seller</span>
+                  <span class="role-option-desc">
+                    Publish properties for sale or rent, upload galleries, and manage buyer enquiries.
+                  </span>
+                </label>
+              </div>
+              <small style="color: var(--color-text-muted); margin-top: 4px;">
+                Platform Administrator accounts cannot be created through public registration.
+              </small>
+            </div>
+
+            <div class="two-col-grid" style="gap: 18px;">
+              <div class="form-field">
+                <label for="onboard-name" class="form-label">Full Name</label>
+                <input
+                  id="onboard-name"
+                  name="fullName"
+                  type="text"
+                  class="form-control"
+                  required
+                  minlength="2"
+                  placeholder="Enter your full name"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="onboard-email" class="form-label">Verified Email</label>
+                <input
+                  id="onboard-email"
+                  type="email"
+                  class="form-control"
+                  readonly
+                  style="background-color: var(--color-sand);"
+                />
+              </div>
+            </div>
+
+            <div class="two-col-grid" style="gap: 18px;">
+              <div class="form-field">
+                <label for="onboard-phone" class="form-label">Phone Number</label>
+                <input
+                  id="onboard-phone"
+                  name="phone"
+                  type="tel"
+                  class="form-control"
+                  placeholder="+91 98765 43210"
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="onboard-city" class="form-label">City</label>
+                <input
+                  id="onboard-city"
+                  name="city"
+                  type="text"
+                  class="form-control"
+                  required
+                  minlength="2"
+                  placeholder="e.g. Pune, Mumbai, Nagpur"
+                />
+              </div>
+            </div>
+
+            <div style="display: flex; justify-content: flex-end; gap: 12px;">
+              <button type="submit" id="onboard-submit-btn" class="btn btn-primary">
+                Complete Setup &amp; Continue
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/js/core/supabaseClient.js"></script>
+  <script src="/js/core/apiClient.js"></script>
+  <script src="/js/core/ui.js"></script>
+  <script src="/js/core/authGuard.js"></script>
+  <script src="/js/pages/onboarding.js"></script>
+</body>
+</html>

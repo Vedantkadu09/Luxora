@@ -12,6 +12,13 @@ function apiNotFoundHandler(req, res) {
  * Centralized Express error handler.
  */
 function errorHandler(err, req, res, _next) {
+  if (err && err.code === 'LIMIT_FILE_SIZE') {
+    return res.status(400).json({
+      error: 'ValidationError',
+      message: 'Uploaded file exceeds the maximum allowed size limit.',
+    });
+  }
+
   const statusCode = err.statusCode || 500;
   const isServerError = statusCode >= 500;
 
@@ -19,7 +26,7 @@ function errorHandler(err, req, res, _next) {
     console.error('[LUXORA Server Error]', err);
   }
 
-  res.status(statusCode).json({
+  return res.status(statusCode).json({
     error: err.name || 'ServerError',
     message:
       statusCode === 500 && process.env.NODE_ENV === 'production'

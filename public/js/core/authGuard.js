@@ -103,10 +103,31 @@
     return currentAuth;
   }
 
+  async function requireSession(activeNavKey) {
+    const state = await init(activeNavKey);
+    if (!state.user) {
+      window.location.replace('/?auth=login');
+      return null;
+    }
+    return state;
+  }
+
+  async function requireCompletedProfile(activeNavKey) {
+    const state = await requireSession(activeNavKey);
+    if (!state) return null;
+    if (!state.profile || !state.profile.profile_completed) {
+      window.location.replace('/onboarding');
+      return null;
+    }
+    return state;
+  }
+
   window.LuxoraAuth = {
     init,
     refreshAuthState,
     subscribe,
     getState,
+    requireSession,
+    requireCompletedProfile,
   };
 })();

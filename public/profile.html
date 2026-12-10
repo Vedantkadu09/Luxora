@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Profile — LUXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body data-account-page="profile">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Account Profile</span>
+        <h1 class="page-banner-title">Your LUXORA Profile</h1>
+        <p class="page-banner-subtitle">
+          Manage your personal details, profile photograph, and verified city information.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col-grid">
+        <div class="surface-card">
+          <div class="profile-avatar-row">
+            <div class="profile-avatar-circle" id="profile-avatar-preview">L</div>
+            <div>
+              <h2 class="section-title" id="profile-display-name" style="font-size: 1.7rem;">Loading...</h2>
+              <div style="display: flex; align-items: center; gap: 8px; margin: 6px 0 12px;">
+                <span class="badge badge-gold" id="profile-role-badge">Role</span>
+                <span class="badge badge-navy" id="profile-status-badge">Verified</span>
+              </div>
+              <label class="btn btn-outline btn-sm" for="avatar-file-input" style="cursor: pointer;">
+                Upload Photo
+              </label>
+              <input id="avatar-file-input" type="file" accept="image/jpeg,image/png,image/webp" hidden />
+            </div>
+          </div>
+
+          <div id="profile-alert" class="auth-alert" hidden></div>
+
+          <form id="profile-update-form" style="display: flex; flex-direction: column; gap: 16px;">
+            <div class="form-field">
+              <label for="profile-full-name" class="form-label">Full Name</label>
+              <input id="profile-full-name" type="text" class="form-control" required minlength="2" />
+            </div>
+
+            <div class="form-field">
+              <label for="profile-email" class="form-label">Email Address</label>
+              <input
+                id="profile-email"
+                type="email"
+                class="form-control"
+                readonly
+                style="background-color: var(--color-sand);"
+              />
+            </div>
+
+            <div class="form-field">
+              <label for="profile-phone" class="form-label">Phone Number</label>
+              <input id="profile-phone" type="tel" class="form-control" placeholder="+91 98765 43210" />
+            </div>
+
+            <div class="form-field">
+              <label for="profile-city" class="form-label">City</label>
+              <input id="profile-city" type="text" class="form-control" required minlength="2" />
+            </div>
+
+            <button type="submit" id="profile-save-btn" class="btn btn-primary">
+              Save Profile Changes
+            </button>
+          </form>
+        </div>
+
+        <div class="surface-card">
+          <span class="eyebrow">Account Navigation</span>
+          <h2 class="section-title" style="margin-bottom: 14px;">Quick Access</h2>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-info-label">Account Role</div>
+              <div class="contact-info-value" id="profile-role-summary">—</div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-label">Security &amp; Preferences</div>
+              <div style="margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/settings" class="btn btn-outline btn-sm">Account Settings</a>
+                <a href="/" class="btn btn-gold btn-sm">Marketplace Home</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/js/core/supabaseClient.js"></script>
+  <script src="/js/core/apiClient.js"></script>
+  <script src="/js/core/ui.js"></script>
+  <script src="/js/core/authGuard.js"></script>
+  <script src="/js/pages/profileSettings.js"></script>
+</body>
+</html>

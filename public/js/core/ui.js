@@ -33,13 +33,20 @@
       const roleLabel =
         authState.profile && authState.profile.role
           ? authState.profile.role.toUpperCase()
-          : 'SIGNED IN';
+          : 'ONBOARDING';
+      const accountHref =
+        authState.profile && authState.profile.profile_completed
+          ? '/profile'
+          : '/onboarding';
 
       return `
-        <span class="navbar-user-pill" title="${authState.user.email || ''}">
+        <a href="${accountHref}" class="navbar-user-pill" title="${authState.user.email || ''}">
           <span class="navbar-user-role">${roleLabel}</span>
           <span class="navbar-user-name">${displayLabel}</span>
-        </span>
+        </a>
+        <a href="/settings" class="navbar-link ${window.location.pathname === '/settings' ? 'is-active' : ''}">
+          Settings
+        </a>
         <button type="button" class="btn btn-outline-light btn-sm" data-auth-trigger="logout">
           Sign Out
         </button>

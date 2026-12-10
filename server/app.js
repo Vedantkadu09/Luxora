@@ -2,6 +2,7 @@ const path = require('path');
 const express = require('express');
 const configRoutes = require('./routes/configRoutes');
 const authRoutes = require('./routes/authRoutes');
+const profileRoutes = require('./routes/profileRoutes');
 const { apiNotFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
@@ -13,6 +14,7 @@ app.use(express.urlencoded({ extended: true }));
 // API routes
 app.use('/api', configRoutes);
 app.use('/api/auth', authRoutes);
+app.use('/api/profile', profileRoutes);
 app.use('/api', apiNotFoundHandler);
 
 // Serve Supabase browser UMD bundle locally so plain HTML/JS works without a bundler
@@ -41,6 +43,9 @@ const pageRoutes = {
   '/about': 'about.html',
   '/contact': 'contact.html',
   '/reset-password': 'reset-password.html',
+  '/onboarding': 'onboarding.html',
+  '/profile': 'profile.html',
+  '/settings': 'settings.html',
 };
 
 Object.entries(pageRoutes).forEach(([routePath, fileName]) => {

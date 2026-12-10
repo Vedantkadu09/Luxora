@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account Settings — LUXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body data-account-page="settings">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Preferences &amp; Security</span>
+        <h1 class="page-banner-title">Account Settings</h1>
+        <p class="page-banner-subtitle">
+          Switch between Buyer and Seller workspace modes, update your password, or manage your session.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container two-col-grid">
+        <div class="settings-stack">
+          <div class="surface-card">
+            <span class="eyebrow">Workspace Role</span>
+            <h2 class="section-title" style="font-size: 1.7rem; margin-bottom: 10px;">
+              Buyer / Seller Mode
+            </h2>
+            <p style="color: var(--color-text-secondary); margin-bottom: 18px; font-size: 0.92rem;">
+              You can switch between Buyer and Seller modes at any time. Admin privileges are strictly managed at the database level.
+            </p>
+
+            <div id="settings-role-alert" class="auth-alert" hidden></div>
+
+            <form id="settings-role-form" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="form-field">
+                <label for="settings-role-select" class="form-label">Active Account Role</label>
+                <select id="settings-role-select" class="form-control">
+                  <option value="buyer">Buyer — Explore, Save &amp; Enquire</option>
+                  <option value="seller">Seller — List &amp; Manage Properties</option>
+                </select>
+              </div>
+              <button type="submit" id="settings-role-btn" class="btn btn-primary">
+                Update Role Preference
+              </button>
+            </form>
+          </div>
+
+          <div class="surface-card">
+            <span class="eyebrow">Security</span>
+            <h2 class="section-title" style="font-size: 1.7rem; margin-bottom: 10px;">
+              Change Password
+            </h2>
+            <div id="settings-password-alert" class="auth-alert" hidden></div>
+
+            <form id="settings-password-form" style="display: flex; flex-direction: column; gap: 16px;">
+              <div class="form-field">
+                <label for="settings-new-password" class="form-label">New Password</label>
+                <div class="password-input-wrap">
+                  <input
+                    id="settings-new-password"
+                    type="password"
+                    class="form-control"
+                    required
+                    minlength="6"
+                    placeholder="Minimum 6 characters"
+                    autocomplete="new-password"
+                  />
+                  <button
+                    type="button"
+                    id="settings-password-toggle"
+                    class="password-toggle-btn"
+                    aria-label="Show password"
+                  >
+                    Show
+                  </button>
+                </div>
+              </div>
+              <button type="submit" id="settings-password-btn" class="btn btn-outline">
+                Update Password
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <span class="eyebrow">Session &amp; Identity</span>
+          <h2 class="section-title" style="font-size: 1.7rem; margin-bottom: 10px;">
+            Account Summary
+          </h2>
+          <div class="contact-info-list">
+            <div class="contact-info-item">
+              <div class="contact-info-label">Signed-In Email</div>
+              <div class="contact-info-value" id="settings-email-summary">—</div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-label">Current Role</div>
+              <div class="contact-info-value" id="settings-role-summary">—</div>
+            </div>
+            <div class="contact-info-item">
+              <div class="contact-info-label">Profile Details</div>
+              <div style="margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href="/profile" class="btn btn-outline btn-sm">Edit Profile</a>
+                <button type="button" id="settings-signout-btn" class="btn btn-primary btn-sm">
+                  Sign Out
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/js/core/supabaseClient.js"></script>
+  <script src="/js/core/apiClient.js"></script>
+  <script src="/js/core/ui.js"></script>
+  <script src="/js/core/authGuard.js"></script>
+  <script src="/js/pages/profileSettings.js"></script>
+</body>
+</html>

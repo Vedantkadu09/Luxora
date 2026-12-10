@@ -123,16 +123,15 @@
     if (!authState || !authState.user) return;
     unlockSite();
 
-    // Role & onboarding redirects will expand as Milestones 4, 5, 6, 10 are built.
     const profile = authState.profile;
     if (!profile || !profile.profile_completed) {
-      window.LuxoraUI.showToast(
-        'Signed in! Profile onboarding & role selection will unlock in Milestone 4.'
-      );
+      window.location.href = '/onboarding';
       return;
     }
 
-    window.LuxoraUI.showToast(`Welcome back, ${profile.full_name || authState.user.email}.`);
+    window.LuxoraUI.showToast(
+      `Welcome back, ${profile.full_name || authState.user.email} (${profile.role}).`
+    );
   }
 
   async function handleFormSubmit(event) {
@@ -267,6 +266,10 @@
       );
       lockSite();
     } else if (authState.user) {
+      if (!authState.profile || !authState.profile.profile_completed) {
+        window.location.href = '/onboarding';
+        return;
+      }
       unlockSite();
     } else {
       lockSite();

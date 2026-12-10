@@ -37,5 +37,6 @@ See [docs/architecture.md](docs/architecture.md) for the complete system design 
 - **Milestone 0:** Repository inspection & GitHub remote connection (Completed)
 - **Milestone 1:** Architecture finalization, folder structure, Express skeleton & DB schema plan (Completed)
 - **Milestone 2:** LUXORA branding, custom CSS design system, shared navigation/footer, homepage, About & Contact pages (Completed)
-- **Milestone 3:** Blurred login screen overlay around Supabase Authentication, `/api/auth/me`, and password reset flow (Current)
-- **Milestone 4–13:** Onboarding/RBAC, Buyer/Seller/Admin modules, media storage, enquiries/notifications, AI features, testing, Docker & CI/CD.
+- **Milestone 3:** Blurred login screen overlay around Supabase Authentication, `/api/auth/me`, and password reset flow (Completed)
+- **Milestone 4:** User profiles, Buyer/Seller onboarding, avatar upload, account settings & RBAC middleware (Current)
+- **Milestone 5–13:** Buyer/Seller/Admin modules, media storage, enquiries/notifications, AI features, testing, Docker & CI/CD.
