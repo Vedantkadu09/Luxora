@@ -40,9 +40,10 @@ router.patch('/:id/status', requireAuth, requireRole('seller'), async (req, res,
       sellerId: req.user.id,
       enquiryId: req.params.id,
       nextStatus: req.body?.status,
+      sellerReply: req.body?.sellerReply,
     });
     res.json({
-      message: `Enquiry marked as ${enquiry.status}.`,
+      message: `Enquiry updated (${enquiry.status}).`,
       enquiry,
     });
   } catch (err) {

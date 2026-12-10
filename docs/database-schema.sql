@@ -1,9 +1,8 @@
 -- ============================================================
 -- LUXORA — Supabase PostgreSQL Database Schema & RLS Policies
--- Run this script in Supabase SQL Editor when setting up DB.
+-- Safe to run / re-run in Supabase SQL Editor.
 -- ============================================================
 
--- Enable UUID extension if not already enabled
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- ------------------------------------------------------------
@@ -105,9 +104,15 @@ CREATE TABLE IF NOT EXISTS public.enquiries (
   message TEXT NOT NULL,
   contact_phone TEXT DEFAULT '',
   status TEXT NOT NULL DEFAULT 'new' CHECK (status IN ('new', 'contacted', 'in_progress', 'closed')),
+  seller_reply TEXT DEFAULT '',
+  replied_at TIMESTAMPTZ,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- Ensure seller_reply columns exist if enquiries table was created earlier
+ALTER TABLE public.enquiries ADD COLUMN IF NOT EXISTS seller_reply TEXT DEFAULT '';
+ALTER TABLE public.enquiries ADD COLUMN IF NOT EXISTS replied_at TIMESTAMPTZ;
 
 CREATE INDEX IF NOT EXISTS idx_enquiries_buyer_id ON public.enquiries (buyer_id);
 CREATE INDEX IF NOT EXISTS idx_enquiries_seller_id ON public.enquiries (seller_id);
@@ -179,39 +184,57 @@ ALTER TABLE public.enquiries ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.notifications ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.property_reports ENABLE ROW LEVEL SECURITY;
 
--- Profiles: users can view/edit their own profile (role escalation blocked by API + check)
+-- Profiles: users view/edit own profile; public cannot escalate to admin
+DROP POLICY IF EXISTS "Users can view own profile" ON public.profiles;
 CREATE POLICY "Users can view own profile"
   ON public.profiles FOR SELECT
   USING (auth.uid() = id);
 
+DROP POLICY IF EXISTS "Active property sellers are viewable" ON public.profiles;
+CREATE POLICY "Active property sellers are viewable"
+  ON public.profiles FOR SELECT
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.properties p
+      WHERE p.seller_id = id AND p.status = 'active'
+    )
+  );
+
+DROP POLICY IF EXISTS "Users can insert own buyer/seller profile" ON public.profiles;
 CREATE POLICY "Users can insert own buyer/seller profile"
   ON public.profiles FOR INSERT
   WITH CHECK (auth.uid() = id AND role IN ('buyer', 'seller'));
 
+DROP POLICY IF EXISTS "Users can update own non-admin profile" ON public.profiles;
 CREATE POLICY "Users can update own non-admin profile"
   ON public.profiles FOR UPDATE
   USING (auth.uid() = id)
   WITH CHECK (auth.uid() = id AND role IN ('buyer', 'seller'));
 
 -- Properties: public can read active properties; sellers manage own properties
+DROP POLICY IF EXISTS "Active properties are viewable" ON public.properties;
 CREATE POLICY "Active properties are viewable"
   ON public.properties FOR SELECT
   USING (status = 'active' OR seller_id = auth.uid());
 
+DROP POLICY IF EXISTS "Sellers can create own properties" ON public.properties;
 CREATE POLICY "Sellers can create own properties"
   ON public.properties FOR INSERT
   WITH CHECK (seller_id = auth.uid());
 
+DROP POLICY IF EXISTS "Sellers can update own properties" ON public.properties;
 CREATE POLICY "Sellers can update own properties"
   ON public.properties FOR UPDATE
   USING (seller_id = auth.uid())
   WITH CHECK (seller_id = auth.uid());
 
+DROP POLICY IF EXISTS "Sellers can delete own properties" ON public.properties;
 CREATE POLICY "Sellers can delete own properties"
   ON public.properties FOR DELETE
   USING (seller_id = auth.uid());
 
 -- Property Images: readable for viewable properties; managed by owner
+DROP POLICY IF EXISTS "Property images follow property visibility" ON public.property_images;
 CREATE POLICY "Property images follow property visibility"
   ON public.property_images FOR SELECT
   USING (
@@ -221,34 +244,101 @@ CREATE POLICY "Property images follow property visibility"
     )
   );
 
+DROP POLICY IF EXISTS "Sellers manage own property images" ON public.property_images;
+CREATE POLICY "Sellers manage own property images"
+  ON public.property_images FOR ALL
+  USING (
+    EXISTS (
+      SELECT 1 FROM public.properties p
+      WHERE p.id = property_id AND p.seller_id = auth.uid()
+    )
+  )
+  WITH CHECK (
+    EXISTS (
+      SELECT 1 FROM public.properties p
+      WHERE p.id = property_id AND p.seller_id = auth.uid()
+    )
+  );
+
 -- Favourites: buyers manage their own favourites
+DROP POLICY IF EXISTS "Users manage own favourites" ON public.favourites;
 CREATE POLICY "Users manage own favourites"
   ON public.favourites FOR ALL
   USING (buyer_id = auth.uid())
   WITH CHECK (buyer_id = auth.uid());
 
 -- Recently Viewed: users manage their own history
+DROP POLICY IF EXISTS "Users manage own recently viewed" ON public.recently_viewed;
 CREATE POLICY "Users manage own recently viewed"
   ON public.recently_viewed FOR ALL
   USING (user_id = auth.uid())
   WITH CHECK (user_id = auth.uid());
 
 -- Enquiries: buyers and sellers can view enquiries involving them
+DROP POLICY IF EXISTS "Buyers and sellers view relevant enquiries" ON public.enquiries;
 CREATE POLICY "Buyers and sellers view relevant enquiries"
   ON public.enquiries FOR SELECT
   USING (buyer_id = auth.uid() OR seller_id = auth.uid());
 
+DROP POLICY IF EXISTS "Buyers can create enquiries" ON public.enquiries;
 CREATE POLICY "Buyers can create enquiries"
   ON public.enquiries FOR INSERT
   WITH CHECK (buyer_id = auth.uid());
 
+DROP POLICY IF EXISTS "Sellers can update enquiry status" ON public.enquiries;
 CREATE POLICY "Sellers can update enquiry status"
   ON public.enquiries FOR UPDATE
   USING (seller_id = auth.uid())
   WITH CHECK (seller_id = auth.uid());
 
 -- Notifications: users manage their own notifications
+DROP POLICY IF EXISTS "Users manage own notifications" ON public.notifications;
 CREATE POLICY "Users manage own notifications"
   ON public.notifications FOR ALL
   USING (user_id = auth.uid())
   WITH CHECK (user_id = auth.uid());
+
+-- Property Reports: authenticated users can submit and view their own reports
+DROP POLICY IF EXISTS "Users can create property reports" ON public.property_reports;
+CREATE POLICY "Users can create property reports"
+  ON public.property_reports FOR INSERT
+  WITH CHECK (reporter_id = auth.uid());
+
+DROP POLICY IF EXISTS "Users view own reports" ON public.property_reports;
+CREATE POLICY "Users view own reports"
+  ON public.property_reports FOR SELECT
+  USING (reporter_id = auth.uid());
+
+-- ------------------------------------------------------------
+-- STORAGE BUCKETS (Public Read for Property Photos & Avatars)
+-- ------------------------------------------------------------
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('property-images', 'property-images', TRUE)
+ON CONFLICT (id) DO UPDATE SET public = TRUE;
+
+INSERT INTO storage.buckets (id, name, public)
+VALUES ('avatars', 'avatars', TRUE)
+ON CONFLICT (id) DO UPDATE SET public = TRUE;
+
+DROP POLICY IF EXISTS "Public read property images" ON storage.objects;
+CREATE POLICY "Public read property images"
+  ON storage.objects FOR SELECT
+  USING (bucket_id IN ('property-images', 'avatars'));
+
+DROP POLICY IF EXISTS "Authenticated users upload own storage files" ON storage.objects;
+CREATE POLICY "Authenticated users upload own storage files"
+  ON storage.objects FOR INSERT
+  TO authenticated
+  WITH CHECK (
+    bucket_id IN ('property-images', 'avatars')
+    AND (storage.foldername(name))[1] = auth.uid()::text
+  );
+
+DROP POLICY IF EXISTS "Authenticated users delete own storage files" ON storage.objects;
+CREATE POLICY "Authenticated users delete own storage files"
+  ON storage.objects FOR DELETE
+  TO authenticated
+  USING (
+    bucket_id IN ('property-images', 'avatars')
+    AND (storage.foldername(name))[1] = auth.uid()::text
+  );

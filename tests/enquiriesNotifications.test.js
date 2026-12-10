@@ -58,6 +58,17 @@ test('Milestone 9 Enquiries & Notifications tests', async (t) => {
     );
   });
 
+  await t.test('validateSellerReply accepts valid reply and rejects >1500 chars', () => {
+    assert.equal(
+      enquiryService.validateSellerReply('  Visit scheduled for Saturday at 4 PM.  '),
+      'Visit scheduled for Saturday at 4 PM.'
+    );
+    assert.throws(
+      () => enquiryService.validateSellerReply('x'.repeat(1501)),
+      (err) => err.statusCode === 400
+    );
+  });
+
   await t.test('Enquiry and Notification APIs reject unauthenticated requests with 401', async () => {
     const endpoints = [
       ['GET', '/api/enquiries'],

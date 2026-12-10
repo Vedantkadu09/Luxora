@@ -46,6 +46,15 @@ function validateEnquiryStatus(status) {
   return clean;
 }
 
+function validateSellerReply(reply) {
+  if (reply === undefined || reply === null) return undefined;
+  const clean = String(reply).trim();
+  if (clean.length > 1500) {
+    throw enquiryError('Seller response must be 1500 characters or fewer.');
+  }
+  return clean;
+}
+
 async function createNotification(db, { userId, type, title, body, link = '' }) {
   const { error } = await db.from('notifications').insert({
     user_id: userId,
@@ -119,7 +128,7 @@ async function listUserEnquiries({ userId, role, status = 'all' }) {
     .from('enquiries')
     .select(
       `
-      id, property_id, buyer_id, seller_id, message, contact_phone, status, created_at, updated_at,
+      id, property_id, buyer_id, seller_id, message, contact_phone, status, seller_reply, replied_at, created_at, updated_at,
       property:properties (id, title, city, locality, listing_type, asking_price, monthly_rent),
       buyer:profiles!enquiries_buyer_id_fkey (id, full_name, email, phone, city),
       seller:profiles!enquiries_seller_id_fkey (id, full_name, email, phone, city)
@@ -138,10 +147,12 @@ async function listUserEnquiries({ userId, role, status = 'all' }) {
 }
 
 /**
- * Updates an enquiry status (Seller-only, ownership-checked) and notifies the Buyer.
+ * Updates an enquiry status and optional seller reply (Seller-only, ownership-checked),
+ * then notifies the Buyer.
  */
-async function updateEnquiryStatus({ sellerId, enquiryId, nextStatus }) {
+async function updateEnquiryStatus({ sellerId, enquiryId, nextStatus, sellerReply }) {
   const validStatus = validateEnquiryStatus(nextStatus);
+  const cleanReply = validateSellerReply(sellerReply);
   const db = requireSupabase({ admin: true });
 
   const { data: existing, error: fetchErr } = await db
@@ -163,9 +174,15 @@ async function updateEnquiryStatus({ sellerId, enquiryId, nextStatus }) {
     throw enquiryError('You are only allowed to update enquiries on your own properties.', 403);
   }
 
+  const updateFields = { status: validStatus };
+  if (cleanReply !== undefined) {
+    updateFields.seller_reply = cleanReply;
+    updateFields.replied_at = cleanReply ? new Date().toISOString() : null;
+  }
+
   const { data: updated, error: updateErr } = await db
     .from('enquiries')
-    .update({ status: validStatus })
+    .update(updateFields)
     .eq('id', enquiryId)
     .eq('seller_id', sellerId)
     .select('*')
@@ -173,11 +190,12 @@ async function updateEnquiryStatus({ sellerId, enquiryId, nextStatus }) {
 
   if (updateErr) throw updateErr;
 
+  const replySnippet = cleanReply ? ` Seller message: "${cleanReply.slice(0, 120)}"` : '';
   await createNotification(db, {
     userId: existing.buyer_id,
     type: 'enquiry_updated',
-    title: 'Enquiry Status Updated',
-    body: `Your enquiry for "${existing.property?.title || 'a property'}" is now marked as ${validStatus.replace('_', ' ')}.`,
+    title: cleanReply ? 'Seller Replied to Your Enquiry' : 'Enquiry Status Updated',
+    body: `Your enquiry for "${existing.property?.title || 'a property'}" is marked as ${validStatus.replace('_', ' ')}.${replySnippet}`,
     link: '/enquiries',
   });
 
@@ -237,6 +255,7 @@ module.exports = {
   ENQUIRY_STATUSES,
   validateEnquiryPayload,
   validateEnquiryStatus,
+  validateSellerReply,
   createEnquiry,
   listUserEnquiries,
   updateEnquiryStatus,

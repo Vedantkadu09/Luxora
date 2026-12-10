@@ -46,8 +46,13 @@
     const cityInput = document.getElementById('onboard-city');
 
     if (emailInput) emailInput.value = state.user.email || '';
+    if (nameInput) {
+      nameInput.value =
+        (state.profile && state.profile.full_name) ||
+        state.user.fullName ||
+        '';
+    }
     if (state.profile) {
-      if (nameInput && state.profile.full_name) nameInput.value = state.profile.full_name;
       if (phoneInput && state.profile.phone) phoneInput.value = state.profile.phone;
       if (cityInput && state.profile.city) cityInput.value = state.profile.city;
     }
@@ -65,6 +70,7 @@
         fullName: nameInput.value.trim(),
         phone: phoneInput.value.trim(),
         city: cityInput.value.trim(),
+        avatarUrl: state.user.avatarUrl || '',
       };
 
       submitBtn.disabled = true;

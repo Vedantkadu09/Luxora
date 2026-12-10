@@ -43,19 +43,39 @@
         const sellerControls =
           role === 'seller'
             ? `
-            <div style="display: flex; align-items: center; gap: 8px;">
-              <select class="form-control" data-status-select="${window.LuxoraUI.escapeHtml(enq.id)}" style="width: auto; min-width: 150px;">
-                <option value="new" ${enq.status === 'new' ? 'selected' : ''}>New</option>
-                <option value="contacted" ${enq.status === 'contacted' ? 'selected' : ''}>Contacted</option>
-                <option value="in_progress" ${enq.status === 'in_progress' ? 'selected' : ''}>In Progress</option>
-                <option value="closed" ${enq.status === 'closed' ? 'selected' : ''}>Closed</option>
-              </select>
-              <button type="button" class="btn btn-primary btn-sm" data-update-enquiry="${window.LuxoraUI.escapeHtml(enq.id)}">
-                Update
-              </button>
+            <div style="display: flex; flex-direction: column; gap: 10px; min-width: 280px; width: 100%; max-width: 340px;">
+              <textarea
+                rows="2"
+                class="form-control"
+                data-reply-input="${window.LuxoraUI.escapeHtml(enq.id)}"
+                placeholder="Write a response to this buyer..."
+              >${window.LuxoraUI.escapeHtml(enq.seller_reply || '')}</textarea>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <select class="form-control" data-status-select="${window.LuxoraUI.escapeHtml(enq.id)}" style="flex: 1;">
+                  <option value="new" ${enq.status === 'new' ? 'selected' : ''}>New</option>
+                  <option value="contacted" ${enq.status === 'contacted' ? 'selected' : ''}>Contacted</option>
+                  <option value="in_progress" ${enq.status === 'in_progress' ? 'selected' : ''}>In Progress</option>
+                  <option value="closed" ${enq.status === 'closed' ? 'selected' : ''}>Closed</option>
+                </select>
+                <button type="button" class="btn btn-primary btn-sm" data-update-enquiry="${window.LuxoraUI.escapeHtml(enq.id)}">
+                  Save &amp; Reply
+                </button>
+              </div>
             </div>
           `
             : `<span class="badge badge-gold">${formatStatusLabel(enq.status)}</span>`;
+
+        const replyBanner =
+          role === 'buyer' && enq.seller_reply
+            ? `
+            <div style="margin-top: 12px; padding: 12px 14px; border-radius: var(--radius-sm); background-color: var(--color-ivory); border-left: 3px solid var(--color-gold-500);">
+              <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-gold-600); margin-bottom: 4px;">
+                Seller Response
+              </div>
+              <p style="font-size: 0.92rem; color: var(--color-navy-900);">${window.LuxoraUI.escapeHtml(enq.seller_reply)}</p>
+            </div>
+          `
+            : '';
 
         return `
           <article class="enquiry-card">
@@ -77,6 +97,7 @@
               <p style="color: var(--color-text-primary); line-height: 1.55;">
                 ${window.LuxoraUI.escapeHtml(enq.message)}
               </p>
+              ${replyBanner}
             </div>
             <div style="display: flex; align-items: flex-start;">
               ${sellerControls}
@@ -90,18 +111,21 @@
       btn.addEventListener('click', async () => {
         const enquiryId = btn.getAttribute('data-update-enquiry');
         const select = container.querySelector(`[data-status-select="${enquiryId}"]`);
+        const replyInput = container.querySelector(`[data-reply-input="${enquiryId}"]`);
         const nextStatus = select?.value;
+        const sellerReply = replyInput?.value?.trim() || '';
         if (!nextStatus) return;
 
         btn.disabled = true;
         try {
           await window.LuxoraAPI.patch(`/api/enquiries/${encodeURIComponent(enquiryId)}/status`, {
             status: nextStatus,
+            sellerReply,
           });
-          window.LuxoraUI.showToast(`Enquiry status updated to ${formatStatusLabel(nextStatus)}.`);
+          window.LuxoraUI.showToast(`Enquiry saved (${formatStatusLabel(nextStatus)}).`);
           await loadEnquiries(role);
         } catch (err) {
-          window.LuxoraUI.showToast(err.message || 'Could not update enquiry status.');
+          window.LuxoraUI.showToast(err.message || 'Could not update enquiry.');
           btn.disabled = false;
         }
       });

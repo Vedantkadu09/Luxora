@@ -33,7 +33,13 @@
       if (!window.supabase || typeof window.supabase.createClient !== 'function') {
         throw new Error('Supabase browser SDK failed to load.');
       }
-      supabaseInstance = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey);
+      supabaseInstance = window.supabase.createClient(cfg.supabaseUrl, cfg.supabaseAnonKey, {
+        auth: {
+          detectSessionInUrl: true,
+          persistSession: true,
+          autoRefreshToken: true,
+        },
+      });
     }
 
     return { configured: true, client: supabaseInstance, config: cfg };

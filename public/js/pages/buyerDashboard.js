@@ -76,6 +76,11 @@
             <p style="font-size: 0.88rem; margin-top: 6px; color: var(--color-text-primary);">
               ${window.LuxoraUI.escapeHtml(enq.message)}
             </p>
+            ${
+              enq.seller_reply
+                ? `<p style="font-size: 0.86rem; margin-top: 6px; color: var(--color-navy-900);"><strong>Seller Reply:</strong> ${window.LuxoraUI.escapeHtml(enq.seller_reply)}</p>`
+                : ''
+            }
           </div>
           <span class="badge badge-gold">${window.LuxoraUI.escapeHtml(enq.status)}</span>
         </article>

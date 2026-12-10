@@ -30,7 +30,12 @@ async function listBuyerFavourites(buyerId) {
     .eq('buyer_id', buyerId)
     .order('created_at', { ascending: false });
 
-  if (error) throw error;
+  if (error) {
+    if (error.code === '42P01' || error.code === 'PGRST205') {
+      return { items: [], propertyIds: [] };
+    }
+    throw error;
+  }
 
   const items = (data || [])
     .filter((row) => row.property && row.property.status === 'active')
@@ -183,7 +188,12 @@ async function getPropertiesForComparison(rawIds) {
     .in('id', ids)
     .eq('status', 'active');
 
-  if (error) throw error;
+  if (error) {
+    if (error.code === '42P01' || error.code === 'PGRST205') {
+      return buildComparisonSummary([]);
+    }
+    throw error;
+  }
 
   // Preserve requested selection order
   const byId = new Map((data || []).map((row) => [row.id, normalizePropertyRecord(row)]));

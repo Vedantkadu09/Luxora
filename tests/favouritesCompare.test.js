@@ -52,7 +52,9 @@ test('Milestone 8 Favourites & Property Comparison tests', async (t) => {
     const tooManyRes = await fetch(`${baseUrl}/api/properties/compare?ids=1,2,3,4,5`);
     assert.equal(tooManyRes.status, 400);
 
-    const validRes = await fetch(`${baseUrl}/api/properties/compare?ids=p1,p2`);
+    const validRes = await fetch(
+      `${baseUrl}/api/properties/compare?ids=00000000-0000-4000-8000-000000000001,00000000-0000-4000-8000-000000000002`
+    );
     assert.equal(validRes.status, 200);
     const body = await validRes.json();
     assert.ok(Array.isArray(body.items));

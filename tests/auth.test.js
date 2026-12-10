@@ -64,4 +64,13 @@ test('Milestone 3 Auth & Config API tests', async (t) => {
     const html = await res.text();
     assert.ok(html.includes('Set New Password'));
   });
+
+  await t.test('Homepage includes Continue with Google button and keeps Sign In modal hidden on load', async () => {
+    const res = await fetch(`${baseUrl}/`);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(html.includes('id="auth-google-btn"'));
+    assert.ok(html.includes('Continue with Google'));
+    assert.ok(html.includes('class="auth-overlay is-hidden"'));
+  });
 });

@@ -373,7 +373,7 @@ async function getBuyerDashboardData(buyerProfile) {
       .from('enquiries')
       .select(
         `
-        id, message, status, created_at, updated_at,
+        id, message, status, seller_reply, replied_at, created_at, updated_at,
         property:properties (id, title, city, locality, listing_type, asking_price, monthly_rent)
       `
       )

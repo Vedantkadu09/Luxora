@@ -23,6 +23,7 @@
       forgotBtn: document.getElementById('auth-forgot-btn'),
       backToSignInBtn: document.getElementById('auth-back-btn'),
       submitBtn: document.getElementById('auth-submit-btn'),
+      googleBtn: document.getElementById('auth-google-btn'),
       alertBox: document.getElementById('auth-alert'),
     };
   }
@@ -274,6 +275,40 @@
       }
     });
 
+    if (els.googleBtn) {
+      els.googleBtn.addEventListener('click', async () => {
+        showAlert(null, '');
+        try {
+          const { configured, client } = await window.LuxoraSupabase.init();
+          if (!configured || !client) {
+            showAlert(
+              'info',
+              'Supabase is not configured yet. Add SUPABASE_URL, SUPABASE_ANON_KEY, and SUPABASE_SERVICE_ROLE_KEY in .env and restart the server.'
+            );
+            return;
+          }
+
+          els.googleBtn.disabled = true;
+          els.googleBtn.querySelector('span').textContent = 'Redirecting to Google...';
+          sessionStorage.setItem('luxora_oauth_pending', '1');
+
+          const { error } = await client.auth.signInWithOAuth({
+            provider: 'google',
+            options: {
+              redirectTo: `${window.location.origin}/`,
+            },
+          });
+
+          if (error) throw error;
+        } catch (err) {
+          sessionStorage.removeItem('luxora_oauth_pending');
+          els.googleBtn.disabled = false;
+          els.googleBtn.querySelector('span').textContent = 'Continue with Google';
+          showAlert('error', err.message || 'Could not start Google Sign In.');
+        }
+      });
+    }
+
     els.form.addEventListener('submit', handleFormSubmit);
   }
 
@@ -282,15 +317,40 @@
     setMode('signin');
     closeModal();
 
+    const hadOAuthParams =
+      window.location.search.includes('code=') ||
+      window.location.hash.includes('access_token=') ||
+      sessionStorage.getItem('luxora_oauth_pending') === '1';
+
     const authState = await window.LuxoraAuth.init('home');
+
     if (!authState.configured) {
       showAlert(
         'info',
         'Setup required: Copy .env.example to .env and add your Supabase URL & keys to enable live login.'
       );
-    } else if (authState.user && (!authState.profile || !authState.profile.profile_completed)) {
-      window.location.href = '/onboarding';
-      return;
+    } else if (authState.user) {
+      if (!authState.profile || !authState.profile.profile_completed) {
+        sessionStorage.removeItem('luxora_oauth_pending');
+        window.location.href = '/onboarding';
+        return;
+      }
+
+      if (hadOAuthParams) {
+        sessionStorage.removeItem('luxora_oauth_pending');
+        const dest = window.LuxoraAuth.getDashboardPath(authState.profile.role);
+        if (dest && dest !== '/') {
+          window.location.href = dest;
+          return;
+        }
+      }
+    }
+
+    if (hadOAuthParams) {
+      sessionStorage.removeItem('luxora_oauth_pending');
+      if (window.location.search.includes('code=') || window.location.hash.includes('access_token=')) {
+        window.history.replaceState({}, '', '/');
+      }
     }
 
     const params = new URLSearchParams(window.location.search);
