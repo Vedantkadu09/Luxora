@@ -207,6 +207,23 @@
         submitBtn.textContent = 'Send Enquiry';
       }
     });
+
+    document.getElementById('detail-report-btn')?.addEventListener('click', async () => {
+      if (!authState?.user) {
+        window.LuxoraUI.showToast('Please sign in to report a listing.');
+        return;
+      }
+      const reason = window.prompt('Describe why you are reporting this listing (min 5 characters):');
+      if (!reason) return;
+      try {
+        await window.LuxoraAPI.post(`/api/properties/${encodeURIComponent(property.id)}/report`, {
+          reason,
+        });
+        window.LuxoraUI.showToast('Listing reported for Admin review.');
+      } catch (err) {
+        window.LuxoraUI.showToast(err.message || 'Could not submit report.');
+      }
+    });
   }
 
   document.addEventListener('DOMContentLoaded', async () => {

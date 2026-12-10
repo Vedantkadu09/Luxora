@@ -3,6 +3,7 @@ const { requireAuth, extractBearerToken } = require('../middleware/authMiddlewar
 const authService = require('../modules/auth/authService');
 const propertyService = require('../modules/properties/propertyService');
 const favouriteService = require('../modules/favourites/favouriteService');
+const adminService = require('../modules/admin/adminService');
 
 const router = express.Router();
 
@@ -66,6 +67,26 @@ router.post('/:id/view', requireAuth, async (req, res, next) => {
   try {
     await propertyService.recordRecentlyViewed(req.user.id, req.params.id);
     res.status(200).json({ recorded: true });
+  } catch (err) {
+    next(err);
+  }
+});
+
+/**
+ * POST /api/properties/:id/report
+ * Allows authenticated users to report a listing for Admin moderation.
+ */
+router.post('/:id/report', requireAuth, async (req, res, next) => {
+  try {
+    const report = await adminService.submitPropertyReport({
+      propertyId: req.params.id,
+      reporterId: req.user.id,
+      reason: req.body?.reason,
+    });
+    res.status(201).json({
+      message: 'Listing reported to LUXORA moderation team.',
+      report,
+    });
   } catch (err) {
     next(err);
   }

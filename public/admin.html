@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — LUXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Platform Governance</span>
+        <h1 class="page-banner-title">Admin Dashboard</h1>
+        <p class="page-banner-subtitle">
+          Monitor platform statistics, manage user accounts, moderate listings, review reports, and oversee enquiries.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- Platform Statistics -->
+        <div class="dashboard-kpi-grid" style="grid-template-columns: repeat(6, 1fr);">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Users</div>
+            <div class="kpi-value" id="adm-total-users">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Buyers</div>
+            <div class="kpi-value" id="adm-buyers">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Sellers</div>
+            <div class="kpi-value" id="adm-sellers">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Active Listings</div>
+            <div class="kpi-value" id="adm-active-listings">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Open Reports</div>
+            <div class="kpi-value" id="adm-open-reports">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Enquiries</div>
+            <div class="kpi-value" id="adm-enquiries">0</div>
+          </div>
+        </div>
+
+        <!-- Admin Workspace Tabs -->
+        <div class="status-tabs-bar" id="admin-section-tabs">
+          <button type="button" class="status-tab-btn is-active" data-tab="users">Users</button>
+          <button type="button" class="status-tab-btn" data-tab="listings">Property Listings</button>
+          <button type="button" class="status-tab-btn" data-tab="reports">Reported Listings</button>
+          <button type="button" class="status-tab-btn" data-tab="enquiries">Enquiries</button>
+        </div>
+
+        <div id="admin-tab-toolbar" style="display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap;"></div>
+
+        <div id="admin-tab-content"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/js/core/supabaseClient.js"></script>
+  <script src="/js/core/apiClient.js"></script>
+  <script src="/js/core/ui.js"></script>
+  <script src="/js/core/authGuard.js"></script>
+  <script src="/js/pages/adminDashboard.js"></script>
+</body>
+</html>

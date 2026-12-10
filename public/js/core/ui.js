@@ -61,6 +61,10 @@
             </a>
             <a href="/add-property" class="btn btn-gold btn-sm">+ Add Property</a>
           `;
+        } else if (role === 'admin') {
+          dashboardLink = `
+            <a href="/admin" class="navbar-link ${window.location.pathname === '/admin' ? 'is-active' : ''}">Admin Panel</a>
+          `;
         }
       }
 

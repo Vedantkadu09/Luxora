@@ -1026,3 +1026,39 @@
   border-left: 4px solid var(--color-gold-500);
   background-color: #fffdf8;
 }
+
+/* Admin Data Table */
+.admin-table-wrap {
+  overflow-x: auto;
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 780px;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.admin-table thead th {
+  background-color: var(--color-ivory);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: none;
+}

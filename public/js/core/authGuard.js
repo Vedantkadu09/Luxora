@@ -125,6 +125,7 @@
   function getDashboardPath(role) {
     if (role === 'buyer') return '/buyer-dashboard';
     if (role === 'seller') return '/seller-dashboard';
+    if (role === 'admin') return '/admin';
     return '/';
   }
 

@@ -43,5 +43,6 @@ See [docs/architecture.md](docs/architecture.md) for the complete system design 
 - **Milestone 6:** Seller Dashboard, Add/Edit/Delete property listings & My Listings status management (Completed)
 - **Milestone 7:** Property Details page, interactive image gallery & Supabase Storage multi-image upload (Completed)
 - **Milestone 8:** Favourites shortlist, side-by-side Property Comparison & active search filter pills (Completed)
-- **Milestone 9:** Buyer/Seller Enquiries & In-App Notifications center (Current)
-- **Milestone 10–13:** Admin Dashboard, AI integration, testing, Docker & CI/CD.
+- **Milestone 9:** Buyer/Seller Enquiries & In-App Notifications center (Completed)
+- **Milestone 10:** Admin Dashboard for users, listings moderation, reported listings & platform statistics (Current)
+- **Milestone 11–13:** AI integration, comprehensive test suite, Docker & CI/CD.
