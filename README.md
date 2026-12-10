@@ -45,7 +45,8 @@ See [docs/architecture.md](docs/architecture.md) for the complete system design 
 - **Milestone 8:** Favourites shortlist, side-by-side Property Comparison & active search filter pills (Completed)
 - **Milestone 9:** Buyer/Seller Enquiries & In-App Notifications center (Completed)
 - **Milestone 10:** Admin Dashboard for users, listings moderation, reported listings & platform statistics (Completed)
-- **Milestone 11:** PropTech AI integration — Smart Search, Recommendations, Description Generator, Price Insights & Smart Compare (Current)
-- **Milestone 12–13:** Comprehensive test review, bug fixes, Docker, CI/CD & final documentation.
+- **Milestone 11:** PropTech AI integration — Smart Search, Recommendations, Description Generator, Price Insights & Smart Compare (Completed)
+- **Milestone 12:** Comprehensive testing suite (10 test files, RBAC/E2E/error-handling) & bug fixes (Current)
+- **Milestone 13:** Docker, CI/CD, deployment & final documentation.
 
-See [docs/ai-integration.md](docs/ai-integration.md) for AI configuration details.
+See [docs/ai-integration.md](docs/ai-integration.md) for AI configuration details and [docs/testing.md](docs/testing.md) for the test suite guide.

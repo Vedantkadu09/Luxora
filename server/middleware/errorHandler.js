@@ -19,7 +19,21 @@ function errorHandler(err, req, res, _next) {
     });
   }
 
-  const statusCode = err.statusCode || 500;
+  if (err && err.type === 'entity.parse.failed') {
+    return res.status(400).json({
+      error: 'ValidationError',
+      message: 'Malformed JSON request body.',
+    });
+  }
+
+  if (err && err.code === '22P02') {
+    return res.status(400).json({
+      error: 'ValidationError',
+      message: 'Invalid identifier format.',
+    });
+  }
+
+  const statusCode = err.statusCode || err.status || 500;
   const isServerError = statusCode >= 500;
 
   if (isServerError) {
