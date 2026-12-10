@@ -129,6 +129,12 @@
       return;
     }
 
+    const dest = window.LuxoraAuth.getDashboardPath(profile.role);
+    if (dest && dest !== '/') {
+      window.location.href = dest;
+      return;
+    }
+
     window.LuxoraUI.showToast(
       `Welcome back, ${profile.full_name || authState.user.email} (${profile.role}).`
     );

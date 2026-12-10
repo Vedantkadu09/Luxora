@@ -38,8 +38,15 @@
         authState.profile && authState.profile.profile_completed
           ? '/profile'
           : '/onboarding';
+      const dashboardLink =
+        authState.profile &&
+        authState.profile.profile_completed &&
+        authState.profile.role === 'buyer'
+          ? `<a href="/buyer-dashboard" class="navbar-link ${window.location.pathname === '/buyer-dashboard' ? 'is-active' : ''}">Dashboard</a>`
+          : '';
 
       return `
+        ${dashboardLink}
         <a href="${accountHref}" class="navbar-user-pill" title="${authState.user.email || ''}">
           <span class="navbar-user-role">${roleLabel}</span>
           <span class="navbar-user-name">${displayLabel}</span>
@@ -222,10 +229,95 @@
     return listingType === 'rent' ? `${formatted} / mo` : formatted;
   }
 
+  function escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatCategoryLabel(category) {
+    if (category === 'plot_land') return 'Plot / Land';
+    if (category === 'commercial') return 'Commercial';
+    return 'Residential';
+  }
+
+  function formatFurnishingLabel(status) {
+    if (status === 'fully_furnished') return 'Fully Furnished';
+    if (status === 'semi_furnished') return 'Semi-Furnished';
+    return 'Unfurnished';
+  }
+
+  function renderPropertyCard(property) {
+    const listingType = property.listing_type || 'sale';
+    const typeLabel = listingType === 'rent' ? 'For Rent' : 'For Sale';
+    const rawPrice = listingType === 'rent' ? property.monthly_rent : property.asking_price;
+    const priceText = formatPriceINR(rawPrice, listingType);
+    const categoryLabel = formatCategoryLabel(property.category);
+    const furnishingLabel = formatFurnishingLabel(property.furnishing_status);
+    const bhkText =
+      property.category === 'residential' && Number(property.bhk) > 0
+        ? `${property.bhk} BHK`
+        : categoryLabel;
+    const image =
+      property.primaryImage ||
+      (Array.isArray(property.property_images) && property.property_images[0]?.image_url) ||
+      '/assets/images/property-residential.jpg';
+
+    return `
+      <article class="property-card" data-property-id="${escapeHtml(property.id)}">
+        <div class="property-card-media">
+          <img src="${escapeHtml(image)}" alt="${escapeHtml(property.title)}" loading="lazy" />
+          <div class="property-card-badges">
+            <span class="badge badge-navy">${typeLabel}</span>
+            <span class="badge badge-light">${escapeHtml(categoryLabel)}</span>
+          </div>
+        </div>
+        <div class="property-card-body">
+          <div class="property-card-price">${priceText}</div>
+          <h3 class="property-card-title">${escapeHtml(property.title)}</h3>
+          <p class="property-card-location">${escapeHtml(property.locality)}, ${escapeHtml(property.city)}</p>
+          <div class="property-card-specs">
+            <div class="property-spec">
+              <span class="property-spec-label">Area</span>
+              <span class="property-spec-value">${Number(property.area_sqft || 0).toLocaleString('en-IN')} sq.ft</span>
+            </div>
+            <div class="property-spec">
+              <span class="property-spec-label">Config</span>
+              <span class="property-spec-value">${escapeHtml(bhkText)}</span>
+            </div>
+            <div class="property-spec">
+              <span class="property-spec-label">Furnishing</span>
+              <span class="property-spec-value">${escapeHtml(furnishingLabel)}</span>
+            </div>
+          </div>
+          <div class="property-card-footer">
+            <a href="/property-details?id=${encodeURIComponent(property.id)}" class="btn btn-primary btn-sm">
+              View Details
+            </a>
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-save-favourite="${escapeHtml(property.id)}"
+            >
+              Save
+            </button>
+          </div>
+        </div>
+      </article>
+    `;
+  }
+
   window.LuxoraUI = {
     renderNavbar,
     renderFooter,
     showToast,
     formatPriceINR,
+    escapeHtml,
+    formatCategoryLabel,
+    formatFurnishingLabel,
+    renderPropertyCard,
   };
 })();

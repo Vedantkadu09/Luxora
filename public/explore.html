@@ -23,21 +23,120 @@
       <div class="container">
         <span class="eyebrow">Marketplace Directory</span>
         <h1 class="page-banner-title">Explore Properties</h1>
-        <p class="page-banner-subtitle" id="explore-filter-summary">
-          Full live database filtering, BHK, budget, and AI smart search will be wired in Milestones 5 &amp; 8.
+        <p class="page-banner-subtitle">
+          Search verified properties by city, locality, listing type, category, budget, area, and BHK.
         </p>
       </div>
     </section>
 
     <section class="section">
-      <div class="container">
-        <div class="surface-card" style="max-width: 720px;">
-          <h2 class="section-title" style="margin-bottom: 12px;">Marketplace Ready for Milestone 5</h2>
-          <p style="color: var(--color-text-secondary); margin-bottom: 20px;">
-            Your search parameters have been captured cleanly. Live Supabase property queries and multi-criteria
-            filters (sale/rent, category, city, locality, budget, area, BHK) will power this page in Milestone 5.
-          </p>
-          <a href="/" class="btn btn-primary">Return to Homepage</a>
+      <div class="container explore-layout">
+        <!-- Filter Sidebar -->
+        <aside class="filter-panel" aria-label="Property Filters">
+          <div class="filter-panel-header">
+            <h2 style="font-size: 1.45rem; color: var(--color-navy-900);">Refine Search</h2>
+            <button type="button" id="reset-filters-btn" class="auth-link-btn">Reset</button>
+          </div>
+
+          <form id="explore-filter-form" class="filter-form-stack">
+            <div class="form-field">
+              <label for="filter-q" class="form-label">Keyword</label>
+              <input id="filter-q" name="q" type="text" class="form-control" placeholder="Title or keyword" />
+            </div>
+
+            <div class="form-field">
+              <label for="filter-city" class="form-label">City</label>
+              <input id="filter-city" name="city" type="text" class="form-control" placeholder="e.g. Pune, Nagpur" />
+            </div>
+
+            <div class="form-field">
+              <label for="filter-locality" class="form-label">Locality</label>
+              <input id="filter-locality" name="locality" type="text" class="form-control" placeholder="e.g. Koregaon Park" />
+            </div>
+
+            <div class="form-field">
+              <label for="filter-type" class="form-label">Listing Type</label>
+              <select id="filter-type" name="type" class="form-control">
+                <option value="">Buy or Rent</option>
+                <option value="sale">For Sale (Buy)</option>
+                <option value="rent">For Rent (Monthly)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="filter-category" class="form-label">Category</label>
+              <select id="filter-category" name="category" class="form-control">
+                <option value="">All Categories</option>
+                <option value="residential">Residential</option>
+                <option value="commercial">Commercial</option>
+                <option value="plot_land">Plot / Land</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Budget (INR)</label>
+              <div class="filter-range-row">
+                <input name="minBudget" id="filter-min-budget" type="number" min="0" class="form-control" placeholder="Min ₹" />
+                <input name="maxBudget" id="filter-max-budget" type="number" min="0" class="form-control" placeholder="Max ₹" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label class="form-label">Area (sq. ft.)</label>
+              <div class="filter-range-row">
+                <input name="minArea" id="filter-min-area" type="number" min="0" class="form-control" placeholder="Min" />
+                <input name="maxArea" id="filter-max-area" type="number" min="0" class="form-control" placeholder="Max" />
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="filter-bhk" class="form-label">BHK</label>
+              <select id="filter-bhk" name="bhk" class="form-control">
+                <option value="">Any BHK</option>
+                <option value="1">1 BHK</option>
+                <option value="2">2 BHK</option>
+                <option value="3">3 BHK</option>
+                <option value="4+">4+ BHK</option>
+                <option value="0">0 (Commercial / Plot)</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="filter-furnishing" class="form-label">Furnishing</label>
+              <select id="filter-furnishing" name="furnishing" class="form-control">
+                <option value="">Any Furnishing</option>
+                <option value="unfurnished">Unfurnished</option>
+                <option value="semi_furnished">Semi-Furnished</option>
+                <option value="fully_furnished">Fully Furnished</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              Apply Filters
+            </button>
+          </form>
+        </aside>
+
+        <!-- Results Area -->
+        <div>
+          <div class="explore-toolbar">
+            <p id="explore-results-count" style="color: var(--color-text-secondary); font-weight: 500;">
+              Loading properties...
+            </p>
+            <div style="display: flex; align-items: center; gap: 10px;">
+              <label for="filter-sort" class="form-label" style="margin: 0;">Sort By</label>
+              <select id="filter-sort" class="form-control" style="width: auto; min-width: 180px;">
+                <option value="newest">Newest First</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="area_desc">Area: Largest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="explore-results-grid" class="explore-results-grid"></div>
+
+          <div id="explore-pagination" style="display: flex; justify-content: center; gap: 12px; margin-top: 28px;"></div>
         </div>
       </div>
     </section>
@@ -50,21 +149,6 @@
   <script src="/js/core/apiClient.js"></script>
   <script src="/js/core/ui.js"></script>
   <script src="/js/core/authGuard.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-      window.LuxoraUI.renderNavbar('explore');
-      window.LuxoraUI.renderFooter();
-      await window.LuxoraAuth.init('explore');
-
-      const params = new URLSearchParams(window.location.search);
-      const active = Array.from(params.entries()).map(([k, v]) => `${k}: ${v}`);
-      if (active.length > 0) {
-        const el = document.getElementById('explore-filter-summary');
-        if (el) {
-          el.textContent = `Selected filters — ${active.join(' | ')}`;
-        }
-      }
-    });
-  </script>
+  <script src="/js/pages/explore.js"></script>
 </body>
 </html>

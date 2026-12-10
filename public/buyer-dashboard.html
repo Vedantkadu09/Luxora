@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buyer Dashboard — LUXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body>
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container" style="display: flex; align-items: flex-end; justify-content: space-between; gap: 20px; flex-wrap: wrap;">
+        <div>
+          <span class="eyebrow">Buyer Workspace</span>
+          <h1 class="page-banner-title" id="buyer-welcome-title">Buyer Dashboard</h1>
+          <p class="page-banner-subtitle">
+            Track recommended listings, recently viewed homes, saved favourites, search activity, and enquiries.
+          </p>
+        </div>
+        <a href="/explore" class="btn btn-gold">Explore Properties</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <!-- KPI Summary -->
+        <div class="dashboard-kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Recommended</div>
+            <div class="kpi-value" id="kpi-recommended">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Saved Properties</div>
+            <div class="kpi-value" id="kpi-saved">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Recently Viewed</div>
+            <div class="kpi-value" id="kpi-recent">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Enquiries Sent</div>
+            <div class="kpi-value" id="kpi-enquiries">0</div>
+          </div>
+        </div>
+
+        <!-- Profile & Search Activity -->
+        <div class="two-col-grid dashboard-section">
+          <div class="surface-card">
+            <div class="dashboard-section-head" style="margin-bottom: 12px;">
+              <h2>Profile Information</h2>
+              <a href="/profile" class="btn btn-outline btn-sm">Manage Profile</a>
+            </div>
+            <div class="contact-info-list" id="buyer-profile-summary">
+              <div class="contact-info-item">
+                <div class="contact-info-label">Name</div>
+                <div class="contact-info-value" id="buyer-name">—</div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-label">Preferred City</div>
+                <div class="contact-info-value" id="buyer-city">—</div>
+              </div>
+              <div class="contact-info-item">
+                <div class="contact-info-label">Contact</div>
+                <div class="contact-info-value" id="buyer-contact">—</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <div class="dashboard-section-head" style="margin-bottom: 12px;">
+              <h2>Search Activity</h2>
+              <button type="button" id="clear-search-activity-btn" class="auth-link-btn">
+                Clear History
+              </button>
+            </div>
+            <div id="buyer-search-activity" class="search-activity-chips">
+              <p style="color: var(--color-text-secondary);">No recent searches yet.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recommended Properties -->
+        <div class="dashboard-section">
+          <div class="dashboard-section-head">
+            <h2>Recommended Properties</h2>
+            <a href="/explore" class="btn btn-outline btn-sm">Browse All</a>
+          </div>
+          <div id="buyer-recommended-grid" class="properties-grid"></div>
+        </div>
+
+        <!-- Recently Viewed Properties -->
+        <div class="dashboard-section">
+          <div class="dashboard-section-head">
+            <h2>Recently Viewed Properties</h2>
+          </div>
+          <div id="buyer-recent-grid" class="properties-grid"></div>
+        </div>
+
+        <!-- Saved Properties -->
+        <div class="dashboard-section">
+          <div class="dashboard-section-head">
+            <h2>Saved Properties</h2>
+          </div>
+          <div id="buyer-saved-grid" class="properties-grid"></div>
+        </div>
+
+        <!-- Enquiries -->
+        <div class="dashboard-section" style="margin-bottom: 0;">
+          <div class="dashboard-section-head">
+            <h2>My Enquiries</h2>
+          </div>
+          <div id="buyer-enquiries-list" class="enquiry-mini-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/js/core/supabaseClient.js"></script>
+  <script src="/js/core/apiClient.js"></script>
+  <script src="/js/core/ui.js"></script>
+  <script src="/js/core/authGuard.js"></script>
+  <script src="/js/pages/buyerDashboard.js"></script>
+</body>
+</html>

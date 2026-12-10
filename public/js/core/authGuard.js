@@ -122,6 +122,21 @@
     return state;
   }
 
+  function getDashboardPath(role) {
+    if (role === 'buyer') return '/buyer-dashboard';
+    return '/';
+  }
+
+  async function requireRole(allowedRoles, activeNavKey) {
+    const state = await requireCompletedProfile(activeNavKey);
+    if (!state) return null;
+    if (!allowedRoles.includes(state.profile.role)) {
+      window.location.replace(getDashboardPath(state.profile.role));
+      return null;
+    }
+    return state;
+  }
+
   window.LuxoraAuth = {
     init,
     refreshAuthState,
@@ -129,5 +144,7 @@
     getState,
     requireSession,
     requireCompletedProfile,
+    requireRole,
+    getDashboardPath,
   };
 })();

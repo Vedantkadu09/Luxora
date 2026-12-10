@@ -74,8 +74,9 @@
         await window.LuxoraAPI.post('/api/profile/onboarding', payload);
         await window.LuxoraAuth.refreshAuthState();
         window.LuxoraUI.showToast('Profile setup complete! Welcome to LUXORA.');
+        const dest = window.LuxoraAuth.getDashboardPath(selectedRole);
         window.setTimeout(() => {
-          window.location.href = '/';
+          window.location.href = dest;
         }, 700);
       } catch (err) {
         showAlert('error', err.message || 'Could not save onboarding profile.');
