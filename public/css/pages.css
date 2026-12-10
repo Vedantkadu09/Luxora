@@ -997,3 +997,32 @@
   border-radius: var(--radius-sm);
   margin-bottom: 10px;
 }
+
+/* Enquiries & Notifications */
+.enquiry-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.notification-card {
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.notification-card--unread {
+  border-left: 4px solid var(--color-gold-500);
+  background-color: #fffdf8;
+}

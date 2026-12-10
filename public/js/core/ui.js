@@ -46,11 +46,19 @@
             <a href="/buyer-dashboard" class="navbar-link ${window.location.pathname === '/buyer-dashboard' ? 'is-active' : ''}">Dashboard</a>
             <a href="/favourites" class="navbar-link ${window.location.pathname === '/favourites' ? 'is-active' : ''}">Favourites</a>
             <a href="/compare" class="navbar-link ${window.location.pathname === '/compare' ? 'is-active' : ''}">Compare</a>
+            <a href="/enquiries" class="navbar-link ${window.location.pathname === '/enquiries' ? 'is-active' : ''}">Enquiries</a>
+            <a href="/notifications" class="navbar-link ${window.location.pathname === '/notifications' ? 'is-active' : ''}">
+              Alerts <span class="nav-unread-badge" id="nav-unread-badge" hidden>0</span>
+            </a>
           `;
         } else if (role === 'seller') {
           dashboardLink = `
             <a href="/seller-dashboard" class="navbar-link ${window.location.pathname === '/seller-dashboard' ? 'is-active' : ''}">Dashboard</a>
             <a href="/my-listings" class="navbar-link ${window.location.pathname === '/my-listings' ? 'is-active' : ''}">My Listings</a>
+            <a href="/enquiries" class="navbar-link ${window.location.pathname === '/enquiries' ? 'is-active' : ''}">Enquiries</a>
+            <a href="/notifications" class="navbar-link ${window.location.pathname === '/notifications' ? 'is-active' : ''}">
+              Alerts <span class="nav-unread-badge" id="nav-unread-badge" hidden>0</span>
+            </a>
             <a href="/add-property" class="btn btn-gold btn-sm">+ Add Property</a>
           `;
         }
@@ -149,6 +157,18 @@
         }
       });
     });
+
+    if (authState && authState.user && window.LuxoraAPI) {
+      window.LuxoraAPI.get('/api/notifications')
+        .then((res) => {
+          const count = Number(res?.unreadCount || 0);
+          header.querySelectorAll('#nav-unread-badge').forEach((badge) => {
+            badge.textContent = String(count);
+            badge.hidden = count === 0;
+          });
+        })
+        .catch(() => {});
+    }
   }
 
   function renderFooter() {

@@ -165,16 +165,47 @@
 
     enquiryForm?.addEventListener('submit', async (e) => {
       e.preventDefault();
+      enquiryAlert.hidden = true;
+
       if (!authState?.user) {
         enquiryAlert.hidden = false;
         enquiryAlert.className = 'auth-alert auth-alert--info';
         enquiryAlert.textContent = 'Please sign in as a Buyer to send an enquiry to this owner.';
         return;
       }
-      enquiryAlert.hidden = false;
-      enquiryAlert.className = 'auth-alert auth-alert--info';
-      enquiryAlert.textContent =
-        'Enquiry submission & seller notifications will be wired in Milestone 9.';
+
+      if (authState?.profile?.role !== 'buyer') {
+        enquiryAlert.hidden = false;
+        enquiryAlert.className = 'auth-alert auth-alert--info';
+        enquiryAlert.textContent = 'Only Buyer accounts can submit property enquiries.';
+        return;
+      }
+
+      const submitBtn = document.getElementById('enquiry-submit-btn');
+      const messageEl = document.getElementById('enquiry-message');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending...';
+
+      try {
+        await window.LuxoraAPI.post('/api/enquiries', {
+          propertyId: property.id,
+          contactPhone: phoneInput?.value?.trim() || '',
+          message: messageEl?.value?.trim() || '',
+        });
+        if (messageEl) messageEl.value = '';
+        enquiryAlert.hidden = false;
+        enquiryAlert.className = 'auth-alert auth-alert--success';
+        enquiryAlert.textContent =
+          'Enquiry sent! The property owner has been notified and you can track it in Enquiries.';
+        window.LuxoraUI.showToast('Enquiry sent successfully.');
+      } catch (err) {
+        enquiryAlert.hidden = false;
+        enquiryAlert.className = 'auth-alert auth-alert--error';
+        enquiryAlert.textContent = err.message || 'Could not send enquiry.';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Send Enquiry';
+      }
     });
   }
 
