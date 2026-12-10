@@ -111,13 +111,28 @@
     const tabs = document.querySelectorAll('[data-search-type]');
     const listingTypeInput = document.getElementById('search-listing-type');
     const searchForm = document.getElementById('hero-search-form');
+    const aiField = document.getElementById('hero-ai-field');
+    const aiInput = document.getElementById('search-ai-query');
+    const standardFields = document.querySelectorAll('[data-standard-search]');
+    const submitBtn = document.getElementById('hero-search-btn');
+    let searchMode = 'sale';
 
     tabs.forEach((tab) => {
       tab.addEventListener('click', () => {
         tabs.forEach((t) => t.classList.remove('is-active'));
         tab.classList.add('is-active');
-        if (listingTypeInput) {
-          listingTypeInput.value = tab.getAttribute('data-search-type') || 'sale';
+        searchMode = tab.getAttribute('data-search-type') || 'sale';
+        const isAi = searchMode === 'ai';
+
+        if (aiField) aiField.hidden = !isAi;
+        standardFields.forEach((el) => {
+          el.hidden = isAi;
+        });
+        if (submitBtn) {
+          submitBtn.textContent = isAi ? 'Smart AI Search' : 'Search Properties';
+        }
+        if (listingTypeInput && !isAi) {
+          listingTypeInput.value = searchMode;
         }
       });
     });
@@ -125,10 +140,17 @@
     if (searchForm) {
       searchForm.addEventListener('submit', (event) => {
         event.preventDefault();
+        if (searchMode === 'ai') {
+          const q = (aiInput?.value || '').trim();
+          window.location.href = q ? `/explore?aiQuery=${encodeURIComponent(q)}` : '/explore';
+          return;
+        }
+
         const formData = new FormData(searchForm);
         const params = new URLSearchParams();
 
         for (const [key, value] of formData.entries()) {
+          if (key === 'aiQuery') continue;
           if (String(value).trim()) {
             params.set(key, String(value).trim());
           }

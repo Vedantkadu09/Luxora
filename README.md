@@ -44,5 +44,8 @@ See [docs/architecture.md](docs/architecture.md) for the complete system design 
 - **Milestone 7:** Property Details page, interactive image gallery & Supabase Storage multi-image upload (Completed)
 - **Milestone 8:** Favourites shortlist, side-by-side Property Comparison & active search filter pills (Completed)
 - **Milestone 9:** Buyer/Seller Enquiries & In-App Notifications center (Completed)
-- **Milestone 10:** Admin Dashboard for users, listings moderation, reported listings & platform statistics (Current)
-- **Milestone 11–13:** AI integration, comprehensive test suite, Docker & CI/CD.
+- **Milestone 10:** Admin Dashboard for users, listings moderation, reported listings & platform statistics (Completed)
+- **Milestone 11:** PropTech AI integration — Smart Search, Recommendations, Description Generator, Price Insights & Smart Compare (Current)
+- **Milestone 12–13:** Comprehensive test review, bug fixes, Docker, CI/CD & final documentation.
+
+See [docs/ai-integration.md](docs/ai-integration.md) for AI configuration details.

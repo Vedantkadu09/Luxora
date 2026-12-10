@@ -59,12 +59,30 @@
               >
                 Rent Monthly
               </button>
+              <button
+                type="button"
+                class="search-tab"
+                data-search-type="ai"
+              >
+                AI Smart Search
+              </button>
             </div>
 
             <form id="hero-search-form" class="hero-search-grid">
               <input type="hidden" id="search-listing-type" name="type" value="sale" />
 
-              <div class="form-field">
+              <div class="form-field" id="hero-ai-field" hidden style="grid-column: span 3;">
+                <label for="search-ai-query" class="form-label">Natural-Language AI Search</label>
+                <input
+                  id="search-ai-query"
+                  name="aiQuery"
+                  type="text"
+                  class="form-control"
+                  placeholder="e.g. Find a 2 BHK apartment in Nagpur under 50 lakh"
+                />
+              </div>
+
+              <div class="form-field" data-standard-search>
                 <label for="search-city" class="form-label">City or Locality</label>
                 <input
                   id="search-city"
@@ -75,7 +93,7 @@
                 />
               </div>
 
-              <div class="form-field">
+              <div class="form-field" data-standard-search>
                 <label for="search-category" class="form-label">Category</label>
                 <select id="search-category" name="category" class="form-control">
                   <option value="">All Categories</option>
@@ -85,7 +103,7 @@
                 </select>
               </div>
 
-              <div class="form-field">
+              <div class="form-field" data-standard-search>
                 <label for="search-budget" class="form-label">Max Budget</label>
                 <select id="search-budget" name="maxBudget" class="form-control">
                   <option value="">Any Budget</option>
@@ -96,7 +114,7 @@
                 </select>
               </div>
 
-              <button type="submit" class="btn btn-gold">Search Properties</button>
+              <button type="submit" id="hero-search-btn" class="btn btn-gold">Search Properties</button>
             </form>
           </div>
 

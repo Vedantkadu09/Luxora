@@ -189,8 +189,50 @@
 
     document.getElementById('clear-compare-btn')?.addEventListener('click', () => {
       window.LuxoraActions.setCompareIds([]);
+      const panel = document.getElementById('ai-compare-panel');
+      if (panel) panel.hidden = true;
       loadComparison();
       window.LuxoraUI.showToast('Comparison cleared.');
+    });
+
+    document.getElementById('ai-compare-btn')?.addEventListener('click', async () => {
+      const btn = document.getElementById('ai-compare-btn');
+      const panel = document.getElementById('ai-compare-panel');
+      const urlIds = new URLSearchParams(window.location.search).get('ids');
+      const ids = urlIds
+        ? urlIds.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 4)
+        : window.LuxoraActions.getCompareIds();
+
+      if (ids.length < 2) {
+        window.LuxoraUI.showToast('Select at least 2 properties for AI Smart Comparison.');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Analyzing...';
+
+      try {
+        const res = await window.LuxoraAPI.post('/api/ai/compare', { ids });
+        if (panel) {
+          panel.hidden = false;
+          panel.innerHTML = `
+            <span class="eyebrow">PropTech AI Comparison (${window.LuxoraUI.escapeHtml(res.model || 'AI')})</span>
+            <h2 style="font-size: 1.55rem; color: var(--color-navy-900); margin-bottom: 10px;">Smart Property Comparison</h2>
+            <p style="white-space: pre-line; line-height: 1.7; color: var(--color-text-primary);">${window.LuxoraUI.escapeHtml(res.analysis)}</p>
+          `;
+        }
+      } catch (err) {
+        if (panel) {
+          panel.hidden = false;
+          panel.innerHTML = `
+            <span class="eyebrow">AI Setup Required</span>
+            <p style="color: var(--color-text-secondary);">${window.LuxoraUI.escapeHtml(err.message)}</p>
+          `;
+        }
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'AI Smart Analysis';
+      }
     });
 
     await loadComparison();

@@ -90,12 +90,36 @@
           </div>
         </div>
 
-        <!-- Recommended Properties -->
+        <!-- Recommended Properties & AI Matchmaker -->
         <div class="dashboard-section">
           <div class="dashboard-section-head">
-            <h2>Recommended Properties</h2>
+            <h2>AI Property Recommendations</h2>
             <a href="/explore" class="btn btn-outline btn-sm">Browse All</a>
           </div>
+          <form id="ai-recommend-form" class="surface-card" style="padding: 18px; margin-bottom: 18px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-items: end;">
+            <div class="form-field">
+              <label for="rec-city" class="form-label">Preferred City</label>
+              <input id="rec-city" type="text" class="form-control" placeholder="e.g. Nagpur, Pune" />
+            </div>
+            <div class="form-field">
+              <label for="rec-budget" class="form-label">Max Budget (INR)</label>
+              <input id="rec-budget" type="number" min="0" class="form-control" placeholder="e.g. 5000000" />
+            </div>
+            <div class="form-field">
+              <label for="rec-bhk" class="form-label">Preferred BHK</label>
+              <select id="rec-bhk" class="form-control">
+                <option value="">Any BHK</option>
+                <option value="1">1 BHK</option>
+                <option value="2">2 BHK</option>
+                <option value="3">3 BHK</option>
+                <option value="4">4 BHK</option>
+              </select>
+            </div>
+            <button type="submit" id="rec-submit-btn" class="btn btn-gold">
+              Get AI Recommendations
+            </button>
+          </form>
+          <div id="ai-recommend-summary" class="auth-alert auth-alert--info" hidden></div>
           <div id="buyer-recommended-grid" class="properties-grid"></div>
         </div>
 

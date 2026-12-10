@@ -114,6 +114,51 @@
       window.LuxoraUI.showToast('Search activity cleared.');
     });
 
+    const recCity = document.getElementById('rec-city');
+    if (recCity && state.profile.city) {
+      recCity.value = state.profile.city;
+    }
+
+    document.getElementById('ai-recommend-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('rec-submit-btn');
+      const summaryBox = document.getElementById('ai-recommend-summary');
+      const grid = document.getElementById('buyer-recommended-grid');
+      btn.disabled = true;
+      btn.textContent = 'Analyzing...';
+
+      try {
+        const res = await window.LuxoraAPI.post('/api/ai/recommendations', {
+          city: recCity?.value?.trim() || '',
+          maxBudget: document.getElementById('rec-budget')?.value || '',
+          bhk: document.getElementById('rec-bhk')?.value || '',
+        });
+
+        if (summaryBox) {
+          summaryBox.hidden = false;
+          summaryBox.className = `auth-alert ${res.aiConfigured ? 'auth-alert--success' : 'auth-alert--info'}`;
+          const dataBasis = (res.dataUsed || []).join(' • ');
+          summaryBox.textContent = res.aiOverview
+            ? `Data used: ${dataBasis}. ${res.aiOverview}`
+            : `Data used: ${dataBasis}. ${res.note}`;
+        }
+
+        const matchedProps = (res.items || []).map((entry) => entry.property);
+        renderPropertySection(
+          'buyer-recommended-grid',
+          matchedProps,
+          'No Matching Recommendations Yet',
+          'Try broadening your city or budget criteria.'
+        );
+        await window.LuxoraActions.bindPropertyCardActions(grid);
+      } catch (err) {
+        window.LuxoraUI.showToast(err.message || 'Could not load AI recommendations.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Get AI Recommendations';
+      }
+    });
+
     try {
       const data = await window.LuxoraAPI.get('/api/buyer/dashboard');
 

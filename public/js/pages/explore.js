@@ -224,13 +224,78 @@
     loadProperties(1);
   }
 
+  async function runAiSmartSearch(queryText) {
+    const grid = document.getElementById('explore-results-grid');
+    const countEl = document.getElementById('explore-results-count');
+    const banner = document.getElementById('ai-search-banner');
+    const form = document.getElementById('explore-filter-form');
+    if (!grid || !countEl) return;
+
+    countEl.textContent = 'Running Smart Property Search...';
+    if (banner) banner.hidden = true;
+
+    try {
+      const res = await window.LuxoraAPI.post('/api/ai/search', { query: queryText });
+      form?.reset();
+      FILTER_FIELDS.forEach((field) => {
+        const el = form?.elements.namedItem(field);
+        if (el && res.extractedFilters?.[field]) {
+          el.value = String(res.extractedFilters[field]);
+        }
+      });
+
+      const params = buildParamsFromForm(1);
+      renderActiveFilterPills(params);
+
+      if (banner) {
+        banner.hidden = false;
+        banner.className = `auth-alert ${res.aiConfigured ? 'auth-alert--success' : 'auth-alert--info'}`;
+        banner.textContent = `${res.mode === 'gemini' ? 'Gemini AI Search' : 'Structured Search Fallback'}: ${res.note}`;
+      }
+
+      countEl.textContent = `${res.total} active ${res.total === 1 ? 'property' : 'properties'} matched`;
+      if (!res.items || res.items.length === 0) {
+        grid.innerHTML = renderEmptyState(res.supabaseReady);
+        document.getElementById('empty-reset-btn')?.addEventListener('click', resetFilters);
+      } else {
+        grid.innerHTML = res.items.map(window.LuxoraUI.renderPropertyCard).join('');
+        await window.LuxoraActions.bindPropertyCardActions(grid);
+      }
+      renderPagination(res.total, res.page, res.limit);
+    } catch (err) {
+      if (banner) {
+        banner.hidden = false;
+        banner.className = 'auth-alert auth-alert--error';
+        banner.textContent = err.message || 'Smart Search failed.';
+      }
+      countEl.textContent = 'Smart Search could not complete';
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     window.LuxoraUI.renderNavbar('explore');
     window.LuxoraUI.renderFooter();
     await window.LuxoraAuth.init('explore');
 
-    syncFormFromUrl();
-    await loadProperties(currentPage, { recordHistory: Boolean(window.location.search) });
+    const aiQueryParam = new URLSearchParams(window.location.search).get('aiQuery');
+    const aiInput = document.getElementById('ai-smart-query');
+    if (aiQueryParam) {
+      if (aiInput) aiInput.value = aiQueryParam;
+      await runAiSmartSearch(aiQueryParam);
+    } else {
+      syncFormFromUrl();
+      await loadProperties(currentPage, { recordHistory: Boolean(window.location.search) });
+    }
+
+    document.getElementById('ai-smart-search-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const q = (aiInput?.value || '').trim();
+      if (!q) {
+        loadProperties(1);
+        return;
+      }
+      runAiSmartSearch(q);
+    });
 
     document.getElementById('explore-filter-form')?.addEventListener('submit', (e) => {
       e.preventDefault();

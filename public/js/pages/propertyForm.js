@@ -180,7 +180,12 @@
         <h2 class="form-section-title">4. Additional Details &amp; Amenities</h2>
         <div style="display: flex; flex-direction: column; gap: 18px;">
           <div class="form-field">
-            <label for="prop-description" class="form-label">Property Description</label>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;">
+              <label for="prop-description" class="form-label">Property Description</label>
+              <button type="button" id="ai-generate-desc-btn" class="btn btn-outline btn-sm">
+                Generate Description with AI
+              </button>
+            </div>
             <textarea
               id="prop-description"
               name="description"
@@ -503,6 +508,27 @@
     syncConditionalFields(form);
 
     const fileInput = form.querySelector('#prop-images-input');
+    const aiDescBtn = form.querySelector('#ai-generate-desc-btn');
+
+    aiDescBtn?.addEventListener('click', async () => {
+      showAlert(null, '');
+      aiDescBtn.disabled = true;
+      aiDescBtn.textContent = 'Generating...';
+      try {
+        const payload = collectFormPayload(form);
+        const res = await window.LuxoraAPI.post('/api/ai/description', payload);
+        const descEl = form.querySelector('#prop-description');
+        if (descEl && res.description) {
+          descEl.value = res.description;
+          window.LuxoraUI.showToast(`Description generated via ${res.model || 'AI'}.`);
+        }
+      } catch (err) {
+        showAlert('info', err.message || 'AI description generation is unavailable.');
+      } finally {
+        aiDescBtn.disabled = false;
+        aiDescBtn.textContent = 'Generate Description with AI';
+      }
+    });
     fileInput?.addEventListener('change', () => {
       const selected = Array.from(fileInput.files || []);
       const combined = [...pendingFiles, ...selected];

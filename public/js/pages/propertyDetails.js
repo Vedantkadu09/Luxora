@@ -226,6 +226,58 @@
     });
   }
 
+  async function loadPriceInsights(propertyId) {
+    const box = document.getElementById('price-insights-content');
+    if (!box) return;
+
+    try {
+      const data = await window.LuxoraAPI.get(`/api/ai/insights/${encodeURIComponent(propertyId)}`);
+      const subjectPpsf = data.subjectPricePerSqft
+        ? `₹${data.subjectPricePerSqft.toLocaleString('en-IN')} / sq.ft`
+        : '—';
+      const avgPpsf = data.avgPricePerSqft
+        ? `₹${data.avgPricePerSqft.toLocaleString('en-IN')} / sq.ft`
+        : 'Insufficient comparable listings';
+      const diffBadge =
+        data.percentDiffFromAvg !== null
+          ? `<span class="badge badge-gold">${data.percentDiffFromAvg > 0 ? `+${data.percentDiffFromAvg}%` : `${data.percentDiffFromAvg}%`} vs city avg</span>`
+          : '';
+
+      box.innerHTML = `
+        <div class="details-specs-grid" style="margin: 14px 0;">
+          <div class="property-spec">
+            <span class="property-spec-label">This Listing</span>
+            <span class="property-spec-value">${subjectPpsf}</span>
+          </div>
+          <div class="property-spec">
+            <span class="property-spec-label">City Avg (${data.comparableCount})</span>
+            <span class="property-spec-value">${avgPpsf}</span>
+          </div>
+          <div class="property-spec">
+            <span class="property-spec-label">Range Min</span>
+            <span class="property-spec-value">${data.minPricePerSqft ? `₹${data.minPricePerSqft.toLocaleString('en-IN')}` : '—'}</span>
+          </div>
+          <div class="property-spec">
+            <span class="property-spec-label">Range Max</span>
+            <span class="property-spec-value">${data.maxPricePerSqft ? `₹${data.maxPricePerSqft.toLocaleString('en-IN')}` : '—'}</span>
+          </div>
+        </div>
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+          ${diffBadge}
+          <span style="font-size: 0.88rem;">${window.LuxoraUI.escapeHtml(data.dataBasis)}</span>
+        </div>
+        ${
+          data.aiSummary
+            ? `<p style="color: var(--color-navy-900); margin-bottom: 10px; line-height: 1.6;">${window.LuxoraUI.escapeHtml(data.aiSummary)}</p>`
+            : `<p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: 10px;">${window.LuxoraUI.escapeHtml(data.note || '')}</p>`
+        }
+        <p style="font-size: 0.8rem; color: var(--color-text-muted);">${window.LuxoraUI.escapeHtml(data.disclaimer)}</p>
+      `;
+    } catch (err) {
+      box.textContent = err.message || 'Could not calculate price insights.';
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', async () => {
     window.LuxoraUI.renderNavbar('explore');
     window.LuxoraUI.renderFooter();
@@ -248,6 +300,7 @@
 
       renderPropertyDetails(res.property, res.similarProperties || []);
       setupActions(res.property, authState);
+      loadPriceInsights(id);
 
       if (authState?.user) {
         window.LuxoraAPI.post(`/api/properties/${encodeURIComponent(id)}/view`, {}).catch(() => {});

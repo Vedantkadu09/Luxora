@@ -119,6 +119,21 @@
 
         <!-- Results Area -->
         <div>
+          <form id="ai-smart-search-form" class="surface-card" style="padding: 16px 18px; margin-bottom: 18px; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+            <input
+              id="ai-smart-query"
+              type="text"
+              class="form-control"
+              style="flex: 1; min-width: 240px;"
+              placeholder='Smart AI Search: e.g. "Find a 2 BHK apartment in Nagpur under 50 lakh"'
+            />
+            <button type="submit" id="ai-smart-search-btn" class="btn btn-gold btn-sm">
+              AI Smart Search
+            </button>
+          </form>
+
+          <div id="ai-search-banner" class="auth-alert auth-alert--info" hidden></div>
+
           <div class="explore-toolbar">
             <p id="explore-results-count" style="color: var(--color-text-secondary); font-weight: 500;">
               Loading properties...
