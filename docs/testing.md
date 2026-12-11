@@ -48,3 +48,7 @@ npm test
     - HTTP `200` verification for all 18+ application pages
     - Malformed JSON (`400`) & invalid UUID (`400`) handling
     - Authenticated cross-role isolation (`Buyer`, `Seller`, `Admin`, `Incomplete`, `Disabled`) and Seller/Buyer/Admin API flows
+11. **Production Security Hardening (`tests/securityHardening.test.js`)**
+    - `X-Powered-By` disabled, Helmet CSP & security headers, HTTP localhost compatibility
+    - `/api` & `/api/ai` rate-limit headers, `gzip` response compression
+    - Branded HTML `404` page vs. JSON `404` API handling, zero inline `<script>` tags

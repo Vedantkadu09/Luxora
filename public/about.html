@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/css/components.css" />
   <link rel="stylesheet" href="/css/pages.css" />
 </head>
-<body>
+<body data-static-page="about">
   <header id="site-header"></header>
 
   <main>
@@ -80,12 +80,6 @@
   <script src="/js/core/apiClient.js"></script>
   <script src="/js/core/ui.js"></script>
   <script src="/js/core/authGuard.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-      window.LuxoraUI.renderNavbar('about');
-      window.LuxoraUI.renderFooter();
-      await window.LuxoraAuth.init('about');
-    });
-  </script>
+  <script src="/js/pages/staticPages.js"></script>
 </body>
 </html>

@@ -15,7 +15,7 @@
   <link rel="stylesheet" href="/css/components.css" />
   <link rel="stylesheet" href="/css/pages.css" />
 </head>
-<body>
+<body data-static-page="contact">
   <header id="site-header"></header>
 
   <main>
@@ -87,21 +87,6 @@
   <script src="/js/core/apiClient.js"></script>
   <script src="/js/core/ui.js"></script>
   <script src="/js/core/authGuard.js"></script>
-  <script>
-    document.addEventListener('DOMContentLoaded', async () => {
-      window.LuxoraUI.renderNavbar('contact');
-      window.LuxoraUI.renderFooter();
-      await window.LuxoraAuth.init('contact');
-
-      const form = document.getElementById('contact-form');
-      if (form) {
-        form.addEventListener('submit', (e) => {
-          e.preventDefault();
-          form.reset();
-          window.LuxoraUI.showToast('Thank you — your message has been noted by the LUXORA desk.');
-        });
-      }
-    });
-  </script>
+  <script src="/js/pages/staticPages.js"></script>
 </body>
 </html>

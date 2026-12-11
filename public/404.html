@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Page Not Found — LUXORA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/pages.css" />
+</head>
+<body data-static-page="404">
+  <header id="site-header"></header>
+
+  <main class="section">
+    <div class="container" style="max-width: 640px;">
+      <section class="surface-card" style="text-align: center; padding: 48px 32px;">
+        <span class="eyebrow">404 &bull; Not Found</span>
+        <h1 class="section-title" style="margin-bottom: 12px;">
+          This Residence Could Not Be Found
+        </h1>
+        <p style="color: var(--color-text-secondary); margin-bottom: 28px;">
+          The page you requested does not exist or may have moved. Return to the LUXORA homepage
+          or browse active property listings.
+        </p>
+        <div style="display: flex; justify-content: center; gap: 12px; flex-wrap: wrap;">
+          <a href="/" class="btn btn-primary">Return Home</a>
+          <a href="/explore" class="btn btn-gold">Explore Properties</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script src="/vendor/supabase.js"></script>
+  <script src="/js/core/supabaseClient.js"></script>
+  <script src="/js/core/apiClient.js"></script>
+  <script src="/js/core/ui.js"></script>
+  <script src="/js/core/authGuard.js"></script>
+  <script src="/js/pages/staticPages.js"></script>
+</body>
+</html>

@@ -29,6 +29,10 @@ SUPABASE_AVATAR_BUCKET=avatars
 AI_PROVIDER=gemini
 AI_API_KEY=your-gemini-api-key
 AI_MODEL=gemini-2.5-flash
+
+# Optional Production Reverse-Proxy Flags (Enable only behind HTTPS proxy)
+TRUST_PROXY=true
+ENABLE_HSTS=true
 ```
 
 ---

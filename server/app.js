@@ -1,5 +1,6 @@
 const path = require('path');
 const express = require('express');
+const compression = require('compression');
 const configRoutes = require('./routes/configRoutes');
 const authRoutes = require('./routes/authRoutes');
 const profileRoutes = require('./routes/profileRoutes');
@@ -12,14 +13,34 @@ const notificationRoutes = require('./routes/notificationRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const aiRoutes = require('./routes/aiRoutes');
 const { apiNotFoundHandler, errorHandler } = require('./middleware/errorHandler');
+const {
+  helmetMiddleware,
+  apiLimiter,
+  aiLimiter,
+  writeLimiter,
+} = require('./middleware/securityMiddleware');
 
 const app = express();
 
-// Core middleware
+// Security & compression hardening
+app.disable('x-powered-by');
+if (process.env.TRUST_PROXY === 'true') {
+  app.set('trust proxy', 1);
+}
+app.use(helmetMiddleware);
+app.use(compression());
+
+// Core parsers
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-// API routes
+// API rate limiting & routes
+app.use('/api', apiLimiter);
+app.use('/api/ai', aiLimiter);
+app.post('/api/enquiries', writeLimiter);
+app.post('/api/properties/:id/report', writeLimiter);
+app.post('/api/profile/onboarding', writeLimiter);
+
 app.use('/api', configRoutes);
 app.use('/api/auth', authRoutes);
 app.use('/api/profile', profileRoutes);
@@ -79,6 +100,11 @@ Object.entries(pageRoutes).forEach(([routePath, fileName]) => {
   app.get(routePath, (_req, res) => {
     res.sendFile(path.join(publicDir, fileName));
   });
+});
+
+// Branded 404 page for unmatched non-API routes
+app.use((_req, res) => {
+  res.status(404).sendFile(path.join(publicDir, '404.html'));
 });
 
 // Centralized error handler
